@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#22201C"><meta name="apple-mobile-web-app-title" content="קניות כהן"><meta name="robots" content="noindex">
+<title>רשימת הקניות של משפחת כהן</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#22201C;--red:#D8342B;--dred:#B3261E;--yel:#FFD43B;--grn:#1F7A3A;--gray:#5B564D}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#FFF;color:var(--ink);color-scheme:light;font:17px/1.4 Fredoka,Arial,sans-serif;overflow-x:clip}
+button{font:600 18px Fredoka,Arial,sans-serif;border:0;border-radius:14px;min-height:48px;cursor:pointer;color:var(--ink)}
+button:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid #2F6FD0;outline-offset:2px}
+h1,h2{margin:0;line-height:1.1}h1{font-size:32px}h2{font-size:21px;font-weight:600}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#brand{min-height:38px;background:var(--ink);color:#FFF;text-align:center;font-weight:600;font-size:18px;padding:12px 12px 4px}[data-solo] #brand{padding-bottom:12px}[data-solo] nav,[data-solo] #par{display:none!important}[data-solo] main{display:block!important}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:16px;font-weight:600;font-size:19px;text-decoration:none;padding:0 20px;color:#FFF!important}.btn:focus-visible{outline:3px solid #2F6FD0;outline-offset:2px}button:disabled{opacity:.45}#old>div,#share{display:grid;gap:10px}
+nav{display:flex;gap:8px;padding:8px 12px;background:var(--ink);position:sticky;top:0;z-index:5}
+nav button{flex:1;background:transparent;color:#FFF}nav button[aria-pressed=true]{background:#FFF;color:var(--ink)}
+main{display:grid}
+section{min-height:calc(100dvh - 102px);display:flex;flex-direction:column;position:relative}
+body[data-v=p] #kid,body[data-v=k] #par{display:none}
+@media(min-width:800px){nav{display:none}main{grid-template-columns:1fr 1fr}section{height:calc(100dvh - 44px);display:flex!important;overflow-y:auto}section>*{width:100%;max-width:560px;margin-inline:auto}section#par>header{max-width:none;padding-inline:max(20px,calc(50% - 260px))}}
+</style>
+<div id="brand">רשימת הקניות של משפחת כהן</div><div id="inst" hidden style="background:var(--ink);padding:8px 16px 10px;color:#FFF;text-align:center"><button id="instb" style="width:100%;min-height:48px;border:0;border-radius:12px;background:var(--yel);color:var(--ink);font:600 18px Fredoka,sans-serif">להתקין בטלפון</button><p id="insth" hidden style="margin:10px 0 0;font-size:16px;line-height:1.5"></p></div><nav><button id="tp">הרשימה</button><button id="tk">המסך של הילד</button></nav>
+<main>
+<style>
+#par header{background:var(--red);color:#FFF;padding:24px 20px;display:grid;gap:12px}
+textarea{width:100%;height:190px;border:0;border-radius:18px;padding:14px 16px;font:500 18px/1.5 Fredoka,Arial,sans-serif;color:var(--ink);background:#FFF;resize:none}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card .sp{aspect-ratio:1}#prev .pic{width:100%;height:auto;aspect-ratio:1;padding:0;background:#FFF;min-height:0;font-size:16px}#prev .cam{border:2px dashed var(--dred)}.pic{border:1px solid #E6E2D8}#prev{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px;padding:14px 20px;text-align:center}
+.pic{height:104px;border-radius:18px;display:flex;align-items:center;justify-content:center;overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover}
+.cam{border:2px dashed var(--dred);color:var(--dred);font-weight:600;cursor:pointer;flex-direction:column;gap:4px}
+.cam input{position:absolute;opacity:0;width:1px;height:1px}
+.foot a{color:inherit}#kid .btn{margin-top:18px}.foot{margin-top:auto;padding:12px 20px 24px;display:grid}.dark{background:var(--ink);color:#FFF;min-height:58px;font-size:21px}.line{background:#FFF;border:2px solid var(--ink)}
+.bar{height:14px;border-radius:7px;background:#FFF;overflow:hidden}.bar i{display:block;height:100%;border-radius:7px;transition:width .3s}
+#track{padding:8px 20px}#track div.t{display:flex;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid #E6E2D8}#track .pic{width:52px;height:52px;border-radius:14px;flex:none}#track span{flex:1;overflow-wrap:anywhere}
+</style>
+<section id="par">
+<header><h1 id="ph">רשימה חדשה</h1><label for="list" id="lb">מוצר בכל שורה. אפשר גם מותג, למשל: חלב טרה</label><textarea id="list" placeholder="2 חלב תנובה&#10;לחם&#10;6 עגבניות&#10;קורנפלקס"></textarea><div class="bar" id="pb" style="background:#8F1D16"><i style="background:var(--yel)"></i></div></header>
+<div id="pickrow" style="padding:16px 20px 0;display:grid"><button class="line" id="pick"></button></div><div id="write"><div class="row" style="padding:18px 20px 0"><h2>כך הילד יראה</h2><span id="cnt" style="color:var(--gray)"></span></div><p style="margin:4px 20px 0;color:var(--gray)">תמונה לא מתאימה? נוגעים בה ומחליפים.</p><p id="empty" style="margin:16px 20px;font-size:18px">כותבים את המוצר הראשון למעלה, או בוחרים מהתמונות.</p><div id="prev"></div></div>
+<div id="share" style="padding:18px 20px 6px"><a id="wa" class="btn take" target="_blank" rel="noopener">לשלוח לילד בוואטסאפ</a><button class="line" id="copy">להעתיק קישור</button><input id="url" readonly hidden dir="ltr" aria-label="הקישור לרשימה" style="width:100%;height:44px;font-size:16px;border:1px solid var(--gray);border-radius:10px;padding:0 10px"><p style="margin:0;color:var(--gray);font-size:15px">הילד פותח את הקישור בטלפון ומסמן. בסיום הוא שולח לך הודעה.</p></div><div id="track"></div>
+<div id="old" style="padding:20px 20px 0"><h2 style="margin-bottom:12px">רשימות קודמות</h2><div></div></div><div class="foot" style="gap:10px"><button class="dark" id="send">הרשימה מוכנה</button><button class="line" id="back">להוסיף או לשנות</button><button class="line" id="fresh">להתחיל רשימה חדשה</button><p id="net" style="margin:4px 0 0;color:var(--gray);font-size:15px;text-align:center"></p><details style="font-size:14px;color:var(--gray);margin-top:14px"><summary style="cursor:pointer;padding:8px 0">התמונות הן לדוגמה. מי צילם?</summary><ul style="margin:0;padding-inline-start:20px"><li id="off"></li><li>ביצים: <a href="https://commons.wikimedia.org/wiki/File:6-Pack-Chicken-Eggs.jpg">Evan-Amos</a>, נחלת הכלל</li><li>עגבניות: <a href="https://commons.wikimedia.org/wiki/File:Tomato_je.jpg">Softeis</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li>בננות: <a href="https://commons.wikimedia.org/wiki/File:Bananas_white_background_DS.jpg">Augustus Binu</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li>שאר הפירות והירקות: <a href="https://github.com/marcusklasson/GroceryStoreDataset">Marcus Klasson, GroceryStoreDataset</a>, MIT</li></ul><p style="margin:8px 0 0">תמונות Open Food Facts מתפרסמות ברישיון <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. הצילומים נחתכו והוקטנו, ובתמונות החלב הוסר הרקע.</p></details></div>
+</section>
+<style>
+#kid{background:var(--yel)}#kid header{padding:24px 20px 14px;display:grid;gap:12px}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4px 16px 110px}
+.card{background:#FFF;border-radius:22px;overflow:hidden;transition:opacity .3s,transform .3s}.card.go{opacity:0;transform:scale(.8)}
+.card .open{width:100%;border-radius:0;padding:0;display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-bottom:1px solid #E6E2D8}.card img{width:100%;height:100%;object-fit:cover}
+.card .b{padding:10px 12px 12px;display:grid;gap:10px}.card b{font-size:20px;font-weight:600;overflow-wrap:anywhere}.q{color:var(--dred);font-weight:600;white-space:nowrap}
+.take{background:var(--grn);color:#FFF;width:100%}
+#undo{position:sticky;bottom:16px;margin:auto 16px 16px;width:auto;background:var(--ink);color:#FFF;border-radius:18px;padding:8px 18px 8px 8px;display:flex;justify-content:space-between;align-items:center;gap:12px}#undo button{background:var(--yel);padding:0 18px}
+#end{margin:auto;padding:32px 24px;text-align:center;font-size:21px;text-wrap:balance}#end h1{font-size:46px;margin-bottom:12px}#end svg{max-width:100%}
+dialog{border:0;padding:0;margin:0 auto;width:100%;max-width:480px;height:100dvh;max-height:none;background:#FFF;color:var(--ink)}dialog[open]{display:flex;flex-direction:column}
+#zp{flex:1;display:flex;align-items:center;justify-content:center;position:relative}#zp{min-height:0}#zi{width:min(100%,58dvh);aspect-ratio:1;max-height:100%;display:flex;align-items:center;justify-content:center}#zp img{width:100%;height:100%;object-fit:contain}.sp{display:block;width:100%;height:100%;background-size:500% 500%;background-repeat:no-repeat}#zx{position:absolute;top:16px;inset-inline-start:16px;background:var(--ink);color:#FFF;padding:0 18px}
+#zb{padding:24px 20px 28px;display:grid;gap:14px}#zb h1{font-size:38px;overflow-wrap:anywhere}
+</style>
+<section id="kid">
+<header id="kh"><div class="row"><h1>מה להביא?</h1><b id="left"></b></div><div class="bar" id="kb"><i style="background:var(--grn)"></i></div></header>
+<div id="cards"></div>
+<div id="end"></div>
+<div id="undo" role="status"><span></span><button>להחזיר</button></div>
+</section>
+</main>
+<style>
+#g{max-width:720px}#g header{position:sticky;top:0;background:#FFF;padding:14px 16px;display:grid;gap:10px;z-index:1;border-bottom:1px solid #E6E2D8}
+#gq{width:100%;height:48px;border:2px solid var(--ink);border-radius:14px;padding:0 14px;font:500 17px Fredoka,Arial,sans-serif;color:var(--ink);background:#FFF}
+#gl{overflow-y:auto;padding:0 16px 24px}#gl h2{padding:18px 0 10px}#gl div{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}
+#gl button{background:none;padding:0;border-radius:18px;font-size:15px;font-weight:500;line-height:1.25;display:flex;flex-direction:column;gap:6px;align-items:stretch}#gl .pic{height:auto;aspect-ratio:1}#gl [aria-pressed=true] .pic{outline:4px solid var(--grn)}#gl [aria-pressed=true]{color:var(--grn);font-weight:700}
+</style>
+<dialog id="g" aria-label="בחירת מוצרים"><header><div class="row" style="align-items:center"><h2 id="gc"></h2><button class="take" id="gx" style="width:auto;padding:0 22px">סיימתי</button></div><input id="gq" type="search" placeholder="למשל: קורנפלקס, שמן זית, גלידה" aria-label="חיפוש מוצר"><label id="up" class="line" style="display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;font-weight:600;cursor:pointer;position:relative"><span id="upt">לצלם או להעלות תמונה שלי</span><input id="upf" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"></label></header><div id="gl" style="flex:1;min-height:0"></div></dialog>
+<dialog id="z" aria-labelledby="zn"><div id="zp"><div id="zi"></div><button id="zx">חזרה</button></div><div id="zb"><div class="row"><h1 id="zn"></h1><span class="q" id="zq" style="font-size:26px"></span></div><div id="zt"></div><button class="take" id="zk" style="min-height:64px;font-size:24px">לקחתי</button><button class="line" id="zm">לא מצאתי</button></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// one line per product: f=photo file, n=name, k=what people type, t=extra words that still mean this product, d=tip for the child, c=aisle, b=barcode
+const P=[
+{"f": "milk-tnuva", "n": "חלב תנובה", "k": ["חלב תנובה", "חלב"], "t": "תנובה", "d": "חלב תנובה 3%, קרטון עם משבצות כחולות. נמצא במקרר.", "c": "מקרר", "b": "7290004131074"},
+{"f": "milk-tara", "n": "חלב טרה", "k": ["חלב טרה"], "t": "טרה", "d": "חלב טרה 3%, קרטון לבן עם כתמים של פרה. נמצא במקרר.", "c": "מקרר", "b": "7290102398072"},
+{"f": "milk-yotvata", "n": "חלב יטבתה", "k": ["חלב יטבתה"], "t": "יטבתה", "d": "חלב יטבתה 3%, בקבוק גדול של 2 ליטר. נמצא במקרר.", "c": "מקרר", "b": "7290003029815"},
+{"f": "choco-milk", "n": "שוקו טרה", "k": ["שוקו טרה", "שוקו"], "t": "טרה", "d": "שוקו של טרה, בקבוק קטן. נמצא במקרר.", "c": "מקרר", "b": "7290102398577"},
+{"f": "cottage", "n": "קוטג׳ תנובה", "k": ["קוטג׳ תנובה", "קוטג"], "t": "תנובה", "d": "קוטג׳ תנובה 5%. נמצא במקרר.", "c": "מקרר", "b": "7290004127329"},
+{"f": "white-cheese", "n": "גבינה לבנה", "k": ["גבינה לבנה"], "t": "תנובה", "d": "גבינה לבנה תנובה 5%, קופסה כחולה. נמצאת במקרר.", "c": "מקרר", "b": "7290000047621"},
+{"f": "cheese", "n": "גבינה צהובה עמק", "k": ["גבינה צהובה עמק", "גבינה צהובה", "עמק"], "t": "עמק תנובה", "d": "פרוסות עמק קלאסית, אריזה אדומה. נמצאת במקרר.", "c": "מקרר", "b": "7290004125776"},
+{"f": "safed", "n": "גבינה צפתית", "k": ["גבינה צפתית"], "t": "תנובה פיראוס", "d": "גבינה צפתית 5% של פיראוס. נמצאת במקרר.", "c": "מקרר", "b": "7290004131814"},
+{"f": "mozzarella", "n": "מוצרלה", "k": ["מוצרלה"], "t": "תנובה", "d": "מוצרלה של תנובה, 150 גרם. נמצאת במקרר.", "c": "מקרר", "b": "7290110320935"},
+{"f": "butter", "n": "חמאה", "k": ["חמאה"], "t": "תנובה", "d": "חמאה תנובה, 200 גרם. נמצאת במקרר.", "c": "מקרר", "b": "7290014758544"},
+{"f": "yogurt", "n": "יוגורט דנונה", "k": ["יוגורט דנונה", "יוגורט", "דנונה"], "t": "דנונה שטראוס", "d": "יוגורט דנונה 3%, גביע כחול. נמצא במקרר.", "c": "מקרר", "b": "7290006498052"},
+{"f": "milky", "n": "מילקי", "k": ["מילקי"], "t": "שטראוס", "d": "מילקי עם קצפת ושוקולד מגולגל. נמצא במקרר.", "c": "מקרר", "b": "7290005839313"},
+{"f": "eggs", "n": "ביצים", "k": ["ביצים", "ביצ"], "t": "", "d": "לפתוח ולבדוק שאף ביצה לא שבורה.", "c": "מקרר", "b": ""},
+{"f": "hummus", "n": "חומוס אחלה", "k": ["חומוס אחלה", "חומוס"], "t": "אחלה שטראוס", "d": "חומוס אחלה, קופסה עגולה. נמצא במקרר.", "c": "מקרר", "b": "7290105964564"},
+{"f": "matbucha", "n": "מטבוחה", "k": ["מטבוחה"], "t": "אחלה שטראוס", "d": "מטבוחה של אחלה, 500 גרם. נמצאת במקרר.", "c": "מקרר", "b": "7290010931330"},
+{"f": "ravioli", "n": "רביולי גבינה", "k": ["רביולי גבינה", "רביולי"], "t": "שטראוס", "d": "רביולי במילוי גבינות של שטראוס.", "c": "מקרר", "b": "7290003989539"},
+{"f": "pizza", "n": "פיצה קפואה", "k": ["פיצה קפואה", "פיצה"], "t": "קפואה", "d": "פיצה איטלקית דקה של שלושת האופים. נמצאת במקפיא.", "c": "מקפיא", "b": "7290002129479"},
+{"f": "schnitzel", "n": "שניצל טבעול", "k": ["שניצל טבעול", "שניצל צמחוני"], "t": "טבעול צמחוני", "d": "שניצל צמחוני של טבעול. נמצא במקפיא.", "c": "מקפיא", "b": "7290111566585"},
+{"f": "bread", "n": "לחם אחיד", "k": ["לחם אחיד", "לחם"], "t": "אנגל אחיד", "d": "לחם אחיד פרוס של אנג׳ל, שקית אדומה.", "c": "מזווה", "b": "7290018500361"},
+{"f": "pasta", "n": "פסטה מסולסלים", "k": ["פסטה מסולסלים", "פסטה"], "t": "אסם", "d": "פסטה מסולסלים של אסם.", "c": "מזווה", "b": "7290000060781"},
+{"f": "spaghetti", "n": "ספגטי", "k": ["ספגטי"], "t": "אסם", "d": "ספגטי מספר 8 של אסם.", "c": "מזווה", "b": "7290000060880"},
+{"f": "rice", "n": "אורז", "k": ["אורז"], "t": "סוגת פרסי", "d": "אורז פרסי של סוגת, 1 קילו.", "c": "מזווה", "b": "7290000211442"},
+{"f": "sugar", "n": "סוכר", "k": ["סוכר"], "t": "סוגת לבן", "d": "סוכר לבן של סוגת.", "c": "מזווה", "b": "7290003643387"},
+{"f": "tomato-paste", "n": "רסק עגבניות", "k": ["רסק עגבניות"], "t": "שופרסל", "d": "רסק עגבניות מרוכז של שופרסל.", "c": "מזווה", "b": "7296073225492"},
+{"f": "breadcrumbs", "n": "פירורי לחם", "k": ["פירורי לחם"], "t": "אסם", "d": "פירורית זהב של אסם.", "c": "מזווה", "b": "7290100680711"},
+{"f": "mayo", "n": "מיונז תלמה", "k": ["מיונז תלמה", "מיונז"], "t": "תלמה אמיתי", "d": "מיונז אמיתי של תלמה, צנצנת עם מכסה כחול.", "c": "מזווה", "b": "7290000111186"},
+{"f": "ketchup", "n": "קטשופ", "k": ["קטשופ"], "t": "אסם", "d": "קטשופ אסם, בקבוק אדום.", "c": "מזווה", "b": "7290000072623"},
+{"f": "tuna", "n": "טונה", "k": ["טונה"], "t": "יונה שמן", "d": "טונה בשמן של יונה, 4 קופסאות.", "c": "מזווה", "b": "7290017617541"},
+{"f": "tahini", "n": "טחינה", "k": ["טחינה", "טחינ"], "t": "אחוה", "d": "טחינה גולמית אחוה, בקבוק ירוק לבן.", "c": "מזווה", "b": "7290017275345"},
+{"f": "honey", "n": "דבש", "k": ["דבש"], "t": "טהור", "d": "דבש טהור של יד מרדכי.", "c": "מזווה", "b": "7290112344410"},
+{"f": "coffee", "n": "קפה נמס", "k": ["קפה נמס", "קפה"], "t": "עלית", "d": "קפה נמס עלית פלטינום, צנצנת זכוכית.", "c": "מזווה", "b": "7290103401429"},
+{"f": "green-tea", "n": "תה ירוק", "k": ["תה ירוק"], "t": "ויסוצקי", "d": "תה ירוק סיני של ויסוצקי, 25 שקיקים.", "c": "מזווה", "b": "7290006251275"},
+{"f": "cola", "n": "קוקה קולה", "k": ["קוקה קולה", "קולה"], "t": "", "d": "קוקה קולה, בקבוק 1.5 ליטר.", "c": "שתייה", "b": "7290000284316"},
+{"f": "orange-juice", "n": "מיץ תפוזים", "k": ["מיץ תפוזים"], "t": "פרימור", "d": "מיץ תפוזים סחוט של פרימור.", "c": "שתייה", "b": "7290001045688"},
+{"f": "neviot-apple", "n": "נביעות תפוחים", "k": ["נביעות תפוחים", "נביעות תפוח"], "t": "", "d": "נביעות בטעם תפוח עדין, חצי ליטר.", "c": "שתייה", "b": "7290002331124"},
+{"f": "bamba", "n": "במבה", "k": ["במבה"], "t": "אסם חטיף", "d": "במבה של אסם, שקית כתומה.", "c": "חטיפים", "b": "7290000066318"},
+{"f": "bisli", "n": "ביסלי גריל", "k": ["ביסלי גריל", "ביסלי"], "t": "אסם חטיף", "d": "ביסלי גריל של אסם.", "c": "חטיפים", "b": "7290000066141"},
+{"f": "doritos", "n": "דוריטוס חמוץ חריף", "k": ["דוריטוס חמוץ חריף", "דוריטוס"], "t": "עלית חמוץ חטיף", "d": "דוריטוס חמוץ חריף, שקית ירוקה.", "c": "חטיפים", "b": "7290100850916"},
+{"f": "shugi", "n": "שוגי", "k": ["שוגי"], "t": "תלמה חטיף", "d": "חטיף שוגי של תלמה, קופסה אדומה.", "c": "חטיפים", "b": "7290107646147"},
+{"f": "petitbeurre", "n": "פתי בר", "k": ["פתי בר"], "t": "אסם", "d": "ביסקוויטים פתי בר של אסם.", "c": "חטיפים", "b": "7290000074184"},
+{"f": "cookies", "n": "עוגיות שוקוצ׳יפס", "k": ["עוגיות שוקוצ׳יפס", "שוקוציפס"], "t": "אסם", "d": "עוגיות שוקוצ׳יפס של אסם.", "c": "חטיפים", "b": "7290000075143"},
+{"f": "tomato", "n": "עגבניות", "k": ["עגבניות", "עגבני"], "t": "", "d": "לבחור אדומות וקשות, ולשים בשקית.", "c": "ירקות", "b": ""},
+{"f": "cucumber", "n": "מלפפונים", "k": ["מלפפונים", "מלפפו"], "t": "", "d": "לבחור ירוקים וקשים, ולשים בשקית.", "c": "ירקות", "b": ""},
+{"f": "pepper-red", "n": "פלפל אדום", "k": ["פלפל אדום", "פלפל", "גמבה"], "t": "אדום", "d": "לבחור פלפלים חלקים וקשים.", "c": "ירקות", "b": ""},
+{"f": "pepper-green", "n": "פלפל ירוק", "k": ["פלפל ירוק"], "t": "", "d": "לבחור פלפלים חלקים וקשים.", "c": "ירקות", "b": ""},
+{"f": "carrot", "n": "גזר", "k": ["גזר"], "t": "", "d": "לבחור גזרים קשים.", "c": "ירקות", "b": ""},
+{"f": "onion", "n": "בצל", "k": ["בצל"], "t": "יבש", "d": "לבחור בצל יבש וקשה.", "c": "ירקות", "b": ""},
+{"f": "garlic", "n": "שום", "k": ["שום"], "t": "", "d": "לבחור ראשי שום יבשים.", "c": "ירקות", "b": ""},
+{"f": "potato", "n": "תפוחי אדמה", "k": ["תפוחי אדמה", "תפוח אדמה", "תפוד"], "t": "", "d": "לבחור קשים, בלי כתמים ירוקים.", "c": "ירקות", "b": ""},
+{"f": "sweet-potato", "n": "בטטה", "k": ["בטטה", "בטט"], "t": "", "d": "לבחור בטטות קשות.", "c": "ירקות", "b": ""},
+{"f": "eggplant", "n": "חציל", "k": ["חציל"], "t": "", "d": "לבחור חציל חלק ומבריק.", "c": "ירקות", "b": ""},
+{"f": "zucchini", "n": "קישואים", "k": ["קישואים", "קישוא", "זוקיני"], "t": "", "d": "לבחור קישואים קשים.", "c": "ירקות", "b": ""},
+{"f": "cabbage", "n": "כרוב", "k": ["כרוב"], "t": "לבן", "d": "לבחור כרוב כבד וסגור.", "c": "ירקות", "b": ""},
+{"f": "mushroom", "n": "פטריות", "k": ["פטריות", "פטרי"], "t": "", "d": "לבחור פטריות יבשות ושלמות.", "c": "ירקות", "b": ""},
+{"f": "leek", "n": "כרישה", "k": ["כרישה"], "t": "", "d": "לבחור כרישה עם עלים ירוקים.", "c": "ירקות", "b": ""},
+{"f": "ginger", "n": "ג׳ינג׳ר", "k": ["ג׳ינג׳ר", "גינגר"], "t": "", "d": "לבחור שורש קשה.", "c": "ירקות", "b": ""},
+{"f": "banana", "n": "בננות", "k": ["בננות", "בננ"], "t": "", "d": "לבחור צהובות, באשכול אחד.", "c": "פירות", "b": ""},
+{"f": "apple-red", "n": "תפוח אדום", "k": ["תפוח אדום", "תפוח"], "t": "אדום", "d": "לבחור תפוחים קשים, בלי מכות.", "c": "פירות", "b": ""},
+{"f": "apple-green", "n": "תפוח ירוק", "k": ["תפוח ירוק", "גרני סמית"], "t": "", "d": "לבחור תפוחים קשים, בלי מכות.", "c": "פירות", "b": ""},
+{"f": "apple-yellow", "n": "תפוח צהוב", "k": ["תפוח צהוב"], "t": "", "d": "לבחור תפוחים קשים, בלי מכות.", "c": "פירות", "b": ""},
+{"f": "orange", "n": "תפוזים", "k": ["תפוזים", "תפוז"], "t": "", "d": "לבחור תפוזים כבדים.", "c": "פירות", "b": ""},
+{"f": "clementine", "n": "קלמנטינות", "k": ["קלמנטינות", "קלמנטינ", "מנדרינ"], "t": "", "d": "לבחור כתומות ולא רכות.", "c": "פירות", "b": ""},
+{"f": "grapefruit", "n": "אשכולית", "k": ["אשכולית", "אשכולי"], "t": "אדומה", "d": "לבחור אשכולית כבדה.", "c": "פירות", "b": ""},
+{"f": "lemon", "n": "לימון", "k": ["לימון", "לימו"], "t": "", "d": "לבחור צהובים.", "c": "פירות", "b": ""},
+{"f": "lime", "n": "ליים", "k": ["ליים"], "t": "", "d": "לבחור ירוקים.", "c": "פירות", "b": ""},
+{"f": "pear", "n": "אגסים", "k": ["אגסים", "אגס"], "t": "", "d": "לבחור בלי מכות.", "c": "פירות", "b": ""},
+{"f": "peach", "n": "אפרסקים", "k": ["אפרסקים", "אפרסק"], "t": "", "d": "לבחור ריחניים ולא רכים מדי.", "c": "פירות", "b": ""},
+{"f": "nectarine", "n": "נקטרינות", "k": ["נקטרינות", "נקטרינ"], "t": "", "d": "לבחור בלי מכות.", "c": "פירות", "b": ""},
+{"f": "plum", "n": "שזיפים", "k": ["שזיפים", "שזיפ", "שזיף"], "t": "", "d": "לבחור בלי סדקים.", "c": "פירות", "b": ""},
+{"f": "mango", "n": "מנגו", "k": ["מנגו"], "t": "", "d": "לבחור קצת רך, בלי כתמים.", "c": "פירות", "b": ""},
+{"f": "kiwi", "n": "קיווי", "k": ["קיווי", "קיוי"], "t": "", "d": "לבחור קצת רכים.", "c": "פירות", "b": ""},
+{"f": "avocado", "n": "אבוקדו", "k": ["אבוקדו"], "t": "", "d": "לבחור קצת רך.", "c": "פירות", "b": ""},
+{"f": "melon", "n": "מלון", "k": ["מלון"], "t": "", "d": "לבחור מלון שמריח מתוק.", "c": "פירות", "b": ""},
+{"f": "watermelon", "n": "אבטיח", "k": ["אבטיח"], "t": "", "d": "לבקש עזרה אם הוא כבד.", "c": "פירות", "b": ""},
+{"f": "pineapple", "n": "אננס", "k": ["אננס"], "t": "", "d": "לבחור אננס עם עלים ירוקים.", "c": "פירות", "b": ""},
+{"f": "pomegranate", "n": "רימונים", "k": ["רימונים", "רימו", "רמו"], "t": "", "d": "לבחור רימונים כבדים.", "c": "פירות", "b": ""}
+];
+// a word from this list means a different product, unless the product itself carries it
+const OTHER=new Set('תנובה טרה יטבתה אסם אנגל תלמה הלמנס היינץ צבר אחלה שטראוס דנונה יופלה מולר גד נועם עמק פיראוס יונה סטארקיסט ויליגר אחוה סוגת עלית טסטרס נסקפה ברמן שופרסל ויסוצקי טבעול זוגלובק פרימור סויה שקדים שיבולת מלא קל כוסמין אחיד בסמטי יסמין עגול פרסי חום שחור שחורה טורקי לייט זירו דיאט שרי חמוץ חמוצים כבוש כבושים במלח סוכריות סוכריה חלבה כרובית ירוק ירוקה אדום אדומה סגול צהוב קפוא קפואים קפואה מיובש מיובשים מיץ ריבת ריבה רוטב גלידת גלידה ממרח משקה מרק אבקת סירופ חטיף שוקולד בטעם צנוברים וניל וויניל חומה לבנים מגורדת במים פנה לזניה נוגט מרוסקות גמדי גמדיים'.split(' '));
+const END=['','ה','ים','ות','ית','יה','יות','ן','נים','ון','ונים','י'];
+const norm=t=>t.replace(/[׳'"״’]/g,'').replace('יוטבתה','יטבתה').replace('אחווה','אחוה').replace('פתיבר','פתי בר').replace(/-/g,' ').trim();
+const near=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)};
+const KEYS=P.flatMap(p=>p.k.map(k=>({p,w:norm(k).split(' '),ok:new Set((norm(k)+' '+p.t).split(' '))}))).sort((a,b)=>b.w.length-a.w.length);
+const find=name=>{const w=norm(name).split(/\s+/),free=x=>w.every(y=>!OTHER.has(y)||x.ok.has(y)),same=(y,k)=>y.startsWith(k)&&END.includes(y.slice(k.length));
+  const m=KEYS.find(x=>free(x)&&x.w.every(k=>w.some(y=>same(y,k))))||KEYS.find(x=>free(x)&&x.w.every(k=>w.some(y=>same(y,k)||k.length>4&&near(y,k))));if(!m||!pct(name,m.p.d))return;
+  // an extra word ("pasta penne") may name a closer product in the big catalog
+  return w.some(y=>y.length>2&&!/\d/.test(y)&&!m.ok.has(y)&&!m.w.some(k=>same(y,k)))&&C.length&&auto(name)>=0?undefined:m.p};
+// The big catalog: catalog.json holds [name, words on the pack, official name?, photo quality]; photo i sits in s/<i div 25>.jpg, a 5 by 5 sheet.
+let C=[];const DEF={"זיתים": -1, "בוטנים": -1, "צימוקים": -1, "סוכר וניל": -1, "חמאת בוטנים": 1671, "כריות": 2685, "גרנולה": 965, "בורגול": 1953, "קוסקוס": 400, "עדשים": 594, "שעועית": 1225, "שמן קנולה": 739, "שמן": 739, "שמן זית": 3048, "קמח": 557, "קמח לבן": 557, "מלח": 281, "כורכום": 1008, "פיתות": 1715, "לחם מלא": 263, "לחם קל": 414, "לחמניות": 262, "קרקרים": 2871, "עוגה": 1265, "שוקולד": 154, "שוקולד מריר": 1683, "סוכריות": 2063, "בייגלה": 1045, "תמרים": 1173, "גלידה": 2486, "תה": 774, "מים": 1801, "מים מינרליים": 1801, "סודה": 878, "בירה": 874, "מעדן": 2321, "קוטג 9": 669, "קוטג 12": 2693, "גבינת שמנת": 322, "סלמון": 1312, "שמפו": 1135, "סבון": 1674, "שיבולת שועל": 2940};
+const stem=w=>w.length>4?w.replace(/(ים|ות|ית|ה|ן)$/,''):w,like=(y,k)=>{const a=stem(k);return y===k||stem(y)===a||a.length>2&&y.startsWith(a)&&(END.includes(y.slice(a.length))||y.slice(a.length)==='ת')||k.length>2&&/^[הבו]/.test(y)&&y.slice(1)===k};
+const words=t=>norm(t).replace(/[%.,()\/+–]/g,' ').split(/\s+/).filter(Boolean);
+const load=a=>{C=a.map((x,i)=>({i,n:x[0],h:x[2],s:x[3],w:words(x[0]),o:x[1].split(' ')}))};
+// every typed word must be in the product's name or on its pack; names that say little more than what was typed come first
+const search=t=>{const all=words(t),num=all.filter(x=>/^\d+$/.test(x)),w=all.filter(x=>!/^\d+$/.test(x)),R=[];if(!w.length)return R;
+  for(const x of C){let p=0,first=9,ok=true;for(const k of w){const a=x.w.findIndex(y=>like(y,k)||y.startsWith(k)&&k.length>2);if(a>=0){p+=10-Math.min(a,4);if(k===w[0])first=a}else if(x.o.some(y=>like(y,k)))p+=3;else{ok=false;break}}
+    if(ok)R.push({x,first,p:p-1.2*Math.max(0,x.w.length-w.length)+(x.h?2:0)+Math.min(x.s,6)/2+(num.some(d=>x.w.includes(d))?8:0)})}
+  return R.sort((a,b)=>b.p-a.p)};
+const memo={};
+// "olive oil" is not olives: these words in front of the typed one make it another product
+const HEAD=new Set('שמן חמאת ממרח סרדינים טונה קמח רוטב ריבת מיץ חטיף גרנולה שוקולד יוגורט מעדן מרק סלט חלב עוגיות עוגת גבינת גבינה במבה אבקת משקה פתיתי כריך שייק קרם מעמול תבשיל קציצות סלמי פסטרמה גלידת בטעם עם'.split(' '));
+const pct=(t,n)=>{const a=t.match(/(\d+)\s*%/),b=n.match(/(\d+)\s*%/);return!a||!b||a[1]===b[1]};
+const auto=name=>{if(!C.length)return-1;if(name in memo)return memo[name];const w=words(name);let d;
+  for(const k in DEF){const v=k.split(' ');if(v.length===w.length&&v.every((y,i)=>like(w[i],y)||w[i]===y)){d=DEF[k];break}}
+  if(d===undefined){d=-1;const r=search(name).find(r=>r.first<3&&!r.x.w.slice(0,r.first).some(y=>HEAD.has(y)&&!w.includes(y))&&pct(name,r.x.n));if(r)d=r.x.i}return memo[name]=d};
+const sprite=i=>{const j=i%25;return`<span class="sp" role="img" style="background-image:url(s/${(i-j)/25}.jpg);background-position:${j%5*25}% ${(j-j%5)/5*25}%"></span>`};
+const count=n=>n===1?'מוצר אחד':n+' מוצרים';
+const cart=`<svg width="290" height="236" viewBox="0 0 290 236" role="img" aria-label="עגלת קניות מלאה"><image href="svg/pasta.svg" x="62" y="6" width="96" height="96"/><image href="svg/milk.svg" x="122" width="104" height="104"/><image href="svg/banana.svg" x="176" y="26" width="84" height="84"/><image href="svg/tomato.svg" x="92" y="40" width="84" height="84"/><path d="M14 62h26l34 120h156" fill="none" stroke="#22201C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 96h218l-26 72H70z" fill="#D8342B"/><path d="M104 96l8 72M158 96v72M212 96l-8 72M60 132h196" stroke="#FFF" stroke-width="5"/><circle cx="98" cy="214" r="17"/><circle cx="208" cy="214" r="17"/></svg>`;
+// The public address of this app; a list travels inside the link, after the #.
+const APP=location.origin+location.pathname.replace(/index\.html$/,''),NAME='רשימת הקניות של משפחת כהן';
+// S is kept in this browser and, when signed in, lists, pictures and marks also live in the shared database:
+// lists/<id> {at,text,items}, marks/<id> {st}, pins/<name> {n,k}.
+// An item is {n:name,q:quantity,k:picture}. Picture keys: c<number> big catalog, p<number> row of P, a<id> own photo, n none. Only ever append to P and to catalog.json: old lists point at row numbers.
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let S=Object.assign({text:'',mode:'edit',live:null,pin:{}},store.get('cohen-app',{})),past=[],solo=null,M={},last=null,v='p',db=null,assets=null,open=null,busy=false,online='wait';
+const save=()=>store.set('cohen-app',S);
+const key=name=>{if(S.pin[name])return S.pin[name];const p=find(name);if(p)return'p'+P.indexOf(p);const c=auto(name);return c>=0?'c'+c:'n'};
+const item=l=>{const m=l.match(/^(\d{1,3})\s+(.+)$/);return{n:m?m[2]:l,q:m?m[1]:'',k:key(m?m[2]:l)}};
+const parse=()=>[...new Set(S.text.split('\n').map(l=>l.trim().slice(0,60)).filter(Boolean))].slice(0,80);
+const items=()=>{const seen=new Set();return parse().map(item).filter(x=>!seen.has(x.n)&&seen.add(x.n))};
+const img=k=>{const r=k.slice(1);return k[0]==='c'?sprite(+r):k[0]==='p'&&P[r]?`<img src="photos/${P[r].f}.jpg" alt="">`:k[0]==='a'&&/^[a-z0-9]+$/i.test(r)?`<img src="/_blob/${r}" alt="">`:'<b style="font-size:40px">?</b>'};
+const tint=k=>k==='n'?'#EFEBE2':'#FFF',note=k=>k[0]==='p'&&P[k.slice(1)]?P[k.slice(1)].d:'',line=x=>(x.q?x.q+' ':'')+x.n;
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG'){const b=document.createElement('b');b.textContent='?';b.style.fontSize='40px';e.target.replaceWith(b)}},true);
+
+// Links: l-<list id> then, per item, picture-quantity-name. Names are written with plain letters and digits, because the address keeps nothing else.
+const HEB='אבגדהוזחטיךכלםמןנסעףפץצקרשת',LAT='abcdefghijklmnopqrstuvwxyz1';
+const enc=t=>[...t].map(c=>{const i=HEB.indexOf(c);return i>=0?LAT[i]:c===' '?'0':/\d/.test(c)?'3'+c:'4'+c.charCodeAt(0).toString(16).padStart(4,'0')}).join('');
+const dec=t=>t.replace(/4([0-9a-f]{4})|3(\d)|([a-z1])|0/g,(m,h,d,l)=>h?String.fromCharCode(parseInt(h,16)):d!==undefined?d:l?HEB[LAT.indexOf(l)]:' ');
+const link=L=>APP+'#l-'+L.id+L.items.map(x=>`-${x.k}-${x.q||0}-${enc(x.n)}`).join('');
+const unlink=h=>{const a=h.replace(/^#/,'').split('-');if(a[0]!=='l'||a.length<5)return null;const r={id:a[1],items:[]};for(let i=2;i+2<a.length;i+=3)r.items.push({k:/^(c\d+|p\d+|a[a-z0-9]+)$/i.test(a[i])?a[i]:'n',q:/^[1-9]\d*$/.test(a[i+1])?a[i+1]:'',n:dec(a[i+2])});return r.items.length?r:null};
+const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
+
+// what the child sees: the list in the link, else the last list that was sent
+let got=store.get('cohen-got',null);const kidList=()=>solo||S.live||got;
+function preview(){const r=items();$('cnt').textContent=count(r.length);$('empty').hidden=r.length>0;$('send').disabled=!r.length;
+  $('prev').innerHTML=r.map(x=>`<div><button class="pic${x.k==='n'?' cam':''}" data-n="${esc(x.n)}" aria-label="להחליף תמונה: ${esc(x.n)}">${x.k==='n'?'לבחור תמונה':img(x.k)}</button><div style="overflow-wrap:anywhere;margin-top:6px">${esc(line(x))}</div></div>`).join('')}
+function draw(){
+  document.body.dataset.v=solo?'k':v;document.body.toggleAttribute('data-solo',!!solo);$('tp').setAttribute('aria-pressed',v==='p');$('tk').setAttribute('aria-pressed',v==='k');
+  const sent=S.mode==='sent'&&S.live;
+  for(const i of['lb','list','write','send','pickrow'])$(i).hidden=!!sent;for(const i of['pb','track','share','back','fresh'])$(i).hidden=!sent;
+  $('old').hidden=!!sent||!past.length;
+  $('old').lastChild.innerHTML=past.map((L,i)=>`<button class="line" data-i="${i}">${new Date(L.at).toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'numeric'})}, ${count(L.items.length)}</button>`).join('');
+  if(sent){const a=S.live.items,mk=solo?{}:M,took=a.filter(x=>mk[x.n]==='t').length,any=a.some(x=>mk[x.n]);
+    $('ph').textContent=took===a.length?'הכול בעגלה':took?`${took} מתוך ${a.length} בעגלה`:'הרשימה מוכנה';$('pb').firstChild.style.width=took/a.length*100+'%';
+    $('wa').href=wa(`${NAME}, ${count(a.length)}:\n${link(S.live)}`);$('url').value=link(S.live);
+    $('track').innerHTML=a.map(x=>{const s=mk[x.n];return`<div class="t"><div class="pic" style="background:${tint(x.k)}">${img(x.k)}</div><span>${esc(line(x))}</span>${any?`<b style="color:${s==='t'?'var(--grn)':s==='m'?'var(--dred)':'var(--gray)'}">${s==='t'?'בעגלה':s==='m'?'לא נמצא':'מחכה'}</b>`:''}</div>`}).join('')}
+  else{$('ph').textContent='רשימה חדשה';preview()}
+  $('net').textContent=online==='on'?'הרשימות והתמונות נשמרות בחשבון המשפחתי.':online==='off'?'הרשימות והתמונות נשמרות רק במכשיר הזה.':'';
+  const L=kidList(),all=L?L.items:[],left=all.filter(x=>!M[x.n]),miss=all.filter(x=>M[x.n]==='m'),on=left.length>0;
+  $('kh').hidden=$('cards').hidden=!on;$('end').hidden=on;$('left').textContent=left.length===1?'נשאר מוצר אחד':`נשארו ${left.length} מוצרים`;
+  $('kb').firstChild.style.width=(all.length?(all.length-left.length)/all.length*100:0)+'%';
+  $('cards').innerHTML=left.map(x=>`<div class="card" data-n="${esc(x.n)}"><button class="open" style="background:${tint(x.k)}" aria-label="להגדיל: ${esc(x.n)}">${img(x.k)}</button><div class="b"><div class="row"><b>${esc(x.n)}</b><span class="q">${esc(x.q)}</span></div><button class="take" aria-label="לקחתי ${esc(x.n)}">✓ לקחתי</button></div></div>`).join('');
+  $('end').innerHTML=all.length?`${cart}<h1>סיימת!</h1><p>${miss.length?'לא נמצאו: '+esc(miss.map(x=>x.n).join(', ')):'הכול בעגלה. אפשר ללכת לקופה.'}</p><a class="btn take" target="_blank" rel="noopener" href="${esc(wa(miss.length?'סיימתי! לא מצאתי: '+miss.map(x=>x.n).join(', '):'סיימתי! הכול בעגלה.'))}">לשלוח הודעה להורים</a>`:'<h1>עוד אין רשימה</h1><p>הרשימה תופיע כאן אחרי ששולחים אותה.</p>';
+  $('undo').hidden=!last;if(last)$('undo').firstChild.textContent=(M[last]==='m'?'לא נמצא: ':'בעגלה: ')+last;
+}
+// marks: saved on this device at once, and in the database when there is one
+let writing=Promise.resolve();
+const saveMarks=()=>{const L=kidList();if(!L)return;store.set('cohen-m-'+L.id,M);if(db){const id=L.id,st={...M};writing=writing.then(()=>db.doc('marks/'+id).set({st,at:Date.now()})).catch(()=>{})}};
+let offMarks=null,offList=null,watched=null;
+const watch=()=>{const L=kidList(),id=L?L.id:null;if(id!==watched){watched=id;last=null;M=id?store.get('cohen-m-'+id,{}):{};offMarks&&offMarks();offList&&offList();offMarks=offList=null}
+  if(!db||!id||offMarks)return;
+  offMarks=db.doc('marks/'+id).onSnapshot(s=>{if(s.metadata.fromCache||busy)return;if(s.exists){M={...(s.data().st||{})};store.set('cohen-m-'+id,M);if(last&&!M[last])last=null;draw()}else if(Object.keys(M).length)saveMarks()},()=>{});
+  if(solo)offList=db.doc('lists/'+id).onSnapshot(s=>{if(s.exists&&!s.metadata.fromCache&&solo){solo={id,items:s.data().items.map(x=>({...x}))};draw()}},()=>{})};
+function mark(n,k){if(busy)return;busy=true;const c=[...document.querySelectorAll('.card')].find(e=>e.dataset.n===n);c&&c.classList.add('go');setTimeout(()=>{busy=false;M[n]=k;last=n;saveMarks();draw()},300)}
+
+$('list').addEventListener('input',e=>{S.text=e.target.value;save();preview()});
+// The chooser. swap = a name whose picture is being changed; otherwise taps add products to the list or remove them.
+let swap=null;
+const pin=(n,k)=>{S.pin[n]=k;save();if(db)db.doc('pins/'+enc(n).slice(0,190)).set({n,k}).catch(()=>{})};
+const cell=(k,n,on)=>`<button data-k="${k}" aria-pressed="${on}"><span class="pic">${img(k)}</span>${esc(n)}</button>`;
+const gallery=()=>{const t=$('gq').value.trim(),q=norm(t),own=P.filter(p=>!q||norm(p.k.join(' ')+' '+p.t).includes(q)),big=q?search(t).slice(0,90):[],on=new Set(swap===null?items().map(x=>x.k):[]);
+  $('gc').textContent=swap===null?count(items().length)+' ברשימה':'איזו תמונה מתאימה?';$('up').style.display=swap!==null&&assets?'flex':'none';
+  let h='';for(const c of[...new Set(own.map(p=>p.c))])h+=(q?'':`<h2>${c}</h2>`)+`<div>${own.filter(p=>p.c===c).map(p=>{const k='p'+P.indexOf(p);return cell(k,p.n,on.has(k))}).join('')}</div>`;
+  if(big.length)h+=`<h2>${own.length?'עוד מוצרים':'מוצרים'}</h2><div>${big.map(r=>cell('c'+r.x.i,r.x.n,on.has('c'+r.x.i))).join('')}</div>`;
+  $('gl').innerHTML=(q?'':`<p style="margin:14px 0 0">אלה הנפוצים. בחיפוש יש עוד ${C.length.toLocaleString('he')} מוצרים מהסופר.</p>`)+(h||'<p>לא נמצא מוצר כזה.</p>');$('gl').scrollTop=0};
+const openG=n=>{swap=n;$('gq').value=n||'';$('upt').textContent='לצלם או להעלות תמונה שלי';gallery();$('g').showModal();if(n===null)$('gx').focus()};
+$('pick').onclick=()=>openG(null);$('gx').onclick=()=>$('g').close();$('gq').oninput=gallery;
+$('prev').onclick=e=>{const b=e.target.closest('button');if(b)openG(b.dataset.n)};
+$('upf').onchange=async e=>{const f=e.target.files[0],n=swap;e.target.value='';if(!f||n===null||!assets)return;$('upt').textContent='מעלה את התמונה...';
+  try{const b=await createImageBitmap(f),s=Math.min(1,900/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+    const r=await assets.upload(await new Promise(d=>c.toBlob(d,'image/jpeg',.85)));pin(n,'a'+r.id);$('g').close();draw()}catch{$('upt').textContent='ההעלאה לא הצליחה. לנסות שוב'}};
+$('gl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,n=k[0]==='c'?C[k.slice(1)].n:P[k.slice(1)].n;
+  if(swap!==null){pin(swap,k);$('g').close();return draw()}
+  const gone=items().filter(x=>x.k===k).map(x=>x.n);if(gone.length)S.text=parse().filter(l=>!gone.includes(item(l).n)).join('\n');else{if(key(n)!==k)pin(n,k);S.text=[...parse(),n].join('\n')}
+  $('list').value=S.text;save();b.setAttribute('aria-pressed',!gone.length);$('gc').textContent=count(items().length)+' ברשימה';preview()};
+$('pick').textContent='לבחור מוצרים מתמונות';
+$('off').innerHTML='מוצרים ארוזים: <a href="https://world.openfoodfacts.org">Open Food Facts</a>, צולמו בידי גולשים';
+
+// sending: an edited list keeps its id, so what was already taken stays taken
+const put=L=>{if(db)db.doc('lists/'+L.id).set({at:L.at,text:L.text,items:L.items}).catch(()=>{online='off';draw()})};
+$('send').onclick=()=>{const a=items();if(!a.length)return;const id=S.edit||[...crypto.getRandomValues(new Uint8Array(8))].map(x=>(x%36).toString(36)).join('');
+  S.live={id,at:Date.now(),text:S.text,items:a};S.edit=null;S.mode='sent';past=[S.live,...past.filter(L=>L.id!==id)].slice(0,12);store.set('cohen-past',past);save();put(S.live);watch();draw();scrollTo(0,0)};
+$('back').onclick=()=>{S.text=S.live.text;S.edit=S.live.id;S.mode='edit';$('list').value=S.text;save();draw();scrollTo(0,0)};
+$('fresh').onclick=()=>{S.text='';S.edit=null;S.mode='edit';$('list').value='';save();draw();scrollTo(0,0);$('list').focus()};
+$('old').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.text=past[b.dataset.i].text;S.edit=null;$('list').value=S.text;save();draw();scrollTo(0,0)};
+$('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($('url').value)}catch{ok=false}$('url').hidden=ok;if(!ok)$('url').select();$('copy').textContent=ok?'הקישור הועתק':'להעתיק מהשורה למטה';setTimeout(()=>$('copy').textContent='להעתיק קישור',2500)};
+$('tp').onclick=()=>{v='p';draw();scrollTo(0,0)};$('tk').onclick=()=>{v='k';draw();scrollTo(0,0)};
+$('cards').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=b.closest('.card').dataset.n;if(b.className==='take')return mark(n,'t');
+  const x=kidList().items.find(x=>x.n===n);open=n;$('zp').style.background=tint(x.k);$('zi').innerHTML=img(x.k);$('zn').textContent=n;$('zq').textContent=x.q;$('zt').textContent=note(x.k);$('z').showModal()};
+$('zx').onclick=()=>$('z').close();$('zk').onclick=()=>{$('z').close();mark(open,'t')};$('zm').onclick=()=>{$('z').close();mark(open,'m')};
+$('undo').lastChild.onclick=()=>{delete M[last];last=null;saveMarks();draw()};
+
+const route=()=>{solo=unlink(location.hash);if(solo){got=solo;store.set('cohen-got',got)}else if(got&&!S.live&&!S.text)v='k';watch();draw()};
+addEventListener('hashchange',route);
+past=store.get('cohen-past',[]);$('list').value=S.text;route();
+fetch('catalog.json').then(r=>r.json()).then(a=>{load(a);for(const k in memo)delete memo[k];draw();if($('g').open)gallery()}).catch(()=>{});
+(async()=>{const c=self.claude;if(!c||!c.use){online='off';return draw()}
+  const slow=setTimeout(()=>{if(online==='wait'){online='off';draw()}},10000);
+  const [d,u]=await Promise.all([c.use('db').catch(()=>null),c.use('user').catch(()=>null)]);
+  // only the owner and invited editors share the family's data; everyone else works from the link
+  if(!d||!u||!(await u.canEdit())){clearTimeout(slow);online='off';return draw()}
+  db=d;c.use('assets').then(a=>{assets=a}).catch(()=>{});watch();
+  db.collection('pins').onSnapshot(s=>{for(const x of s.docs){const y=x.data();if(y&&y.n&&y.k)S.pin[y.n]=y.k}save();if(S.mode!=='sent'&&!solo)preview()},()=>{});
+  db.collection('lists').orderBy('at','desc').limit(12).onSnapshot(s=>{if(s.metadata.fromCache)return;clearTimeout(slow);online='on';
+    const local=S.live;past=s.docs.map(x=>({id:x.id,...x.data()}));store.set('cohen-past',past);
+    if(local&&!past.some(L=>L.id===local.id)&&local.at>(past[0]?past[0].at:0)){past=[local,...past];put(local)}
+    const top=past[0];if(top&&(!local||top.at>local.at||top.id===local.id)){S.live=top;if(!local&&!S.text&&Date.now()-top.at<864e5)S.mode='sent';save()}watch();draw()},()=>{clearTimeout(slow);online='off';draw()});
+})();
+
+// installing: Android offers a prompt, iPhone needs the share menu
+let ask=null;const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('inst').hidden=false});addEventListener('appinstalled',()=>{$('inst').hidden=true});
+if(!app&&(ios||/Android/.test(navigator.userAgent)))$('inst').hidden=false;
+$('instb').onclick=async()=>{if(ask){ask.prompt();await ask.userChoice;ask=null;return}$('insth').hidden=false;$('insth').textContent=ios?'באייפון: לוחצים על כפתור השיתוף של הדפדפן, ואז "הוספה למסך הבית".':'פותחים את תפריט הדפדפן (שלוש נקודות) ובוחרים "התקנת האפליקציה" או "הוספה למסך הבית".'};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
