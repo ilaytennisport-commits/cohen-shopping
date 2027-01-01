@@ -7,75 +7,300 @@
 <title>רשימת הקניות של משפחת כהן</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
 <style>
-:root{--ink:#22201C;--red:#D8342B;--dred:#B3261E;--yel:#FFD43B;--grn:#1F7A3A;--gray:#5B564D}
+/* Point of view: the supermarket shelf.
+   Products stand on a yellow shelf edge, quantities hang on a red price tag, finished things are printed on a receipt.
+   Red is the parent's side, yellow is the child's side, green always means "go on". */
+
+/* ---------- tokens ---------- */
+:root{
+  --ink:#22201C;--red:#D8342B;--dred:#B3261E;--yel:#FFD43B;--grn:#1F7A3A;--gray:#5B564D;
+  --rule:#E6E2D8;
+  --t1:clamp(36px,11.5vw,48px);--t2:25px;--t3:20px;--t4:17px;--t5:15px;
+  --pad:20px;--r:12px;
+  --focus:#2F6FD0;
+  /* receipt edge: one tooth is 16px wide and 8px high */
+  --teeth-top:conic-gradient(from 135deg at top,#0000,#FFF 1deg 89deg,#0000 90deg) 50% 0/16px 8px repeat-x;
+  --teeth-bottom:conic-gradient(from -45deg at bottom,#0000,#FFF 1deg 89deg,#0000 90deg) 50% 0/16px 8px repeat-x;
+}
+
+/* ---------- base ---------- */
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#FFF;color:var(--ink);color-scheme:light;font:17px/1.4 Fredoka,Arial,sans-serif;overflow-x:clip}
-button{font:600 18px Fredoka,Arial,sans-serif;border:0;border-radius:14px;min-height:48px;cursor:pointer;color:var(--ink)}
-button:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid #2F6FD0;outline-offset:2px}
-h1,h2{margin:0;line-height:1.1}h1{font-size:32px}h2{font-size:21px;font-weight:600}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:#FFF;color:var(--ink);color-scheme:light;font:var(--t4)/1.4 Fredoka,Arial,sans-serif;overflow-x:clip}
+h1,h2{margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:var(--t1);font-weight:700}
+h2{font-size:var(--t2);font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px}
+
+/* ---------- buttons: green = the next step, yellow = pick, outline = second choice, underline = rare ---------- */
+button{font:600 18px Fredoka,Arial,sans-serif;border:0;border-radius:var(--r);min-height:48px;cursor:pointer;color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:64px;border-radius:var(--r);font-weight:700;font-size:21px;line-height:1.2;text-align:center;text-decoration:none;padding:8px 20px;color:#FFF!important}
+.take{background:var(--grn);color:#FFF;width:100%}
+.dark{background:var(--ink);color:#FFF;min-height:64px;font-size:22px;font-weight:700}
+.line{background:#FFF;border:2px solid var(--ink)}
+#send{background:var(--grn)}
+#pick{background:var(--yel);border:0;min-height:60px;font-size:var(--t3);font-weight:700}
+#fresh{background:none;border:0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+button:disabled,#send:disabled{background:var(--rule);color:var(--gray);cursor:default}
+
+button:focus-visible,textarea:focus-visible,input:focus-visible,label:focus-within,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+/* blue is lost on red and on ink */
+#par header :focus-visible,#g header :focus-visible,#g header label:focus-within{outline-color:var(--yel);outline-offset:3px}
+nav button:focus-visible,#undo button:focus-visible,#instb:focus-visible{outline-color:#FFF;outline-offset:-6px}
+#tk[aria-pressed=true]:focus-visible,#undo button:focus-visible,#instb:focus-visible{outline-color:var(--ink)}
+#kid button:focus-visible,#kid .btn:focus-visible,#zb button:focus-visible{outline-color:var(--ink)}
+#kid #undo button:focus-visible{outline-offset:-6px}
+
+/* ---------- top of the page: folder tabs that open into their own screen ---------- */
+#brand{background:var(--ink);color:#FFF;text-align:center;font-weight:600;font-size:var(--t4);padding:10px 12px}
+#inst{background:var(--ink);padding:0 16px 12px;color:#FFF;text-align:center}
+#instb{width:100%;background:var(--yel);color:var(--ink)}
+#insth{margin:10px 0 0;font-size:16px;line-height:1.5}
+nav{display:flex;gap:4px;padding:0 12px;background:var(--ink);position:sticky;top:0;z-index:5;border-bottom:6px solid var(--red)}
+nav button{flex:1;background:transparent;color:#FFF;border-radius:var(--r) var(--r) 0 0}
+#tp[aria-pressed=true]{background:var(--red)}
+#tk[aria-pressed=true]{background:var(--yel);color:var(--ink)}
+body[data-v=k] nav{border-color:var(--yel)}
+
+/* ---------- the two screens ---------- */
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr)}
+section{display:flex;flex-direction:column;position:relative}
+body[data-v=p] #kid,body[data-v=k] #par{display:none}
+[data-solo] nav,[data-solo] #par{display:none!important}
+
+/* ---------- parent: writing ---------- */
+#par header{background:var(--red);color:#FFF;padding:20px var(--pad) 24px;display:grid;gap:12px}
+/* ruled notepaper: the lines scroll with the text, one line per product */
+textarea{width:100%;height:236px;border:0;border-radius:4px;padding:10px 30px 10px 14px;font:500 var(--t3)/36px Fredoka,Arial,sans-serif;color:var(--ink);resize:none;
+  background:
+    linear-gradient(#F0B4AF,#F0B4AF) right 18px top 0/2px 100% no-repeat scroll,
+    repeating-linear-gradient(#0000 0 34px,#CFDDEC 34px 36px) 0 10px/100% 36px local,
+    #FFF}
+textarea::placeholder{color:#6B665C;opacity:1}
+#pickrow{padding-top:20px!important}
+#write>.row{padding-top:36px!important}
+#empty{padding:20px 0 18px;border-bottom:8px solid var(--yel)}
+
+/* ---------- pictures ---------- */
+.pic{display:flex;align-items:center;justify-content:center;position:relative;background:#FFF}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.sp{display:block;width:100%;height:100%;background-size:500% 500%;background-repeat:no-repeat}
+.card .sp{aspect-ratio:1}
+
+/* ---------- shelves: previews and picker. Every picture draws the shelf under its whole row, the grid clips it ---------- */
+#prev,#gl div{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:22px 12px;overflow-x:clip}
+#prev{padding:20px var(--pad) 28px;text-align:center}
+#prev .pic,#gl .pic{width:100%;height:auto;aspect-ratio:1;min-height:0;padding:0;border-radius:0}
+#prev .pic::after,#gl .pic::after{content:"";position:absolute;top:100%;inset-inline:-100vw;height:8px;background:var(--yel);pointer-events:none}
+#prev>div>div{margin-top:15px!important;font-size:16px;font-weight:500;line-height:1.25}
+#prev .pic:focus-visible{z-index:1}
+#prev .cam{border:2px dashed var(--dred);border-bottom:0;border-radius:var(--r) var(--r) 0 0;color:var(--dred);font-size:16px;font-weight:600;line-height:1.2}
+
+/* ---------- parent: sent. The list is a printed receipt on a yellow band ---------- */
+.bar{height:16px;border-radius:8px;background:#FFF;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:8px;transition:width .3s}
+#share{display:grid;gap:12px;padding:24px var(--pad) 28px!important}
+#track{position:relative;width:calc(100% - 40px);margin:36px auto;padding:8px 16px;background:#FFF;box-shadow:0 0 0 100vmax var(--yel);clip-path:inset(-36px -100vmax)}
+#track::before,#track::after,#end::before,#end::after{content:"";position:absolute;inset-inline:0;height:8px;pointer-events:none}
+#track::before,#end::before{bottom:calc(100% - .5px);background:var(--teeth-top)}
+#track::after,#end::after{top:calc(100% - .5px);background:var(--teeth-bottom)}
+#track div.t{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:2px dashed #CFC9BB}
+#track div.t:last-child{border-bottom:0}
+#track .pic{width:56px;height:56px;flex:none;overflow:hidden}
+#track .pic b{font-size:30px!important}
+#track span{flex:1;overflow-wrap:anywhere;font-size:18px;font-weight:500;line-height:1.25}
+#track .pic span{align-self:stretch}
+
+/* ---------- parent: earlier lists and the foot ---------- */
+#old{padding-top:32px!important}
+#old>div{border-top:3px solid var(--ink)}
+#old button{display:block;width:100%;min-height:58px;padding:8px 0;padding-inline-end:32px;border:0;border-bottom:1px solid #CFC9BB;border-radius:0;text-align:start;font-weight:500;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='20' fill='none' stroke='%2322201C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 2 2 10l8 8'/%3E%3C/svg%3E") left 6px center no-repeat}
+.foot{margin-top:auto;padding:24px var(--pad);display:grid}
+.foot a{color:inherit}
+.foot summary{min-height:48px;align-content:center}
+
+/* ---------- child: the shelf ---------- */
+#kid{background:var(--yel)}
+#kid header{padding:20px 16px 18px;display:grid;gap:14px}
+#kid header .row{flex-wrap:wrap}
+#left{font-size:var(--t3);font-weight:600}
+#kb{height:20px;border:3px solid var(--ink);border-radius:10px}
+#kb i{border-radius:0}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 16px 110px}
+.card{position:relative;display:flex;flex-direction:column;background:#FFF;border-radius:16px;overflow:hidden;transition:opacity .3s,transform .3s}
+.card.go{opacity:0;transform:scale(.8)}
+.card .open{width:100%;flex:none;border-radius:0;padding:0;display:flex;align-items:center;justify-content:center;aspect-ratio:1}
+.card .open:focus-visible{outline-offset:-4px}
+.card img{width:100%;height:100%;object-fit:cover}
+.card .b{flex:1;padding:12px;display:flex;flex-direction:column;gap:12px}
+.card .b .take{margin-top:auto;min-height:54px;font-size:var(--t3);font-weight:700}
+.card b{font-size:var(--t3);font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+
+/* quantity: a red price tag with a punched hole and a white rim, so it stays clear on red packages. No quantity, no tag */
+.q{--h:46px;--cut:polygon(calc(var(--h)*.32) 0,100% 0,100% 100%,calc(var(--h)*.32) 100%,0 68%,0 32%);
+  position:relative;isolation:isolate;display:flex;align-items:center;height:var(--h);padding:0 12px 0 calc(var(--h)*.62);direction:ltr;white-space:nowrap;color:#FFF;font-size:calc(var(--h)*.68);font-weight:700;line-height:1;background:#FFF;clip-path:var(--cut)}
+.q::after{content:"";position:absolute;z-index:-1;inset:3px 0 3px 3px;clip-path:var(--cut);background:radial-gradient(circle at calc(var(--h)*.28) 50%,#FFF calc(var(--h)*.1),var(--red) calc(var(--h)*.1 + .6px))}
+.q::before{content:"×";font-size:.72em;margin-right:2px}
+.q:empty{display:none}
+.card .q{position:absolute;top:8px;right:0;pointer-events:none}
+
+#undo{position:sticky;bottom:12px;z-index:2;margin:auto 12px 12px;width:auto;background:var(--ink);color:#FFF;border-radius:16px;padding:8px;padding-inline-start:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:18px;overflow-wrap:anywhere}
+#undo button{flex:none;background:var(--yel);padding:0 20px;border-radius:10px}
+
+/* ---------- child: the end, printed on a receipt ---------- */
+#end{position:relative;margin:auto;width:min(100% - 40px,420px);padding:32px 24px;text-align:center;font-size:21px;line-height:1.35;text-wrap:balance;overflow-wrap:anywhere}
+#end::before,#end::after{display:none}
+#end p{margin:14px 0 0}
+#end svg{display:block;margin:0 auto 20px;width:min(100%,290px,42dvh);height:auto}
+#end svg~h1{font-size:clamp(56px,19vw,76px)}
+#end:has(svg){background:#FFF;margin-block:32px auto}
+#end:has(svg)::before,#end:has(svg)::after{display:block}
+#end .btn{margin-top:24px}
+
+/* ---------- dialogs ---------- */
+dialog{border:0;padding:0;margin:0 auto;width:100%;max-width:480px;height:100dvh;max-height:none;background:#FFF;color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#22201CB3}
+
+/* zoom: the picture stands on a yellow shelf sign */
+#zp{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;position:relative}
+#zi{width:min(100%,62dvh);aspect-ratio:1;max-height:100%;display:flex;align-items:center;justify-content:center}
+#zp img{width:100%;height:100%;object-fit:contain}
+#zi b{font-size:120px!important}
+#zx{position:absolute;top:12px;inset-inline-start:12px;background:var(--ink);color:#FFF;padding:0 22px}
+#zb{position:relative;flex:none;max-height:62dvh;padding:24px var(--pad);display:grid;gap:14px;background:var(--yel);font-size:18px}
+#zb h1{font-size:clamp(30px,9.5vw,40px);overflow-wrap:anywhere}
+#zb .row{align-items:center}
+#zb .q{--h:72px;--cut:polygon(0 0,calc(100% - var(--h)*.32) 0,100% 32%,100% 68%,calc(100% - var(--h)*.32) 100%,0 100%);
+  position:absolute;right:auto;left:0;bottom:calc(100% - 14px);font-size:calc(var(--h)*.68)!important;padding:0 calc(var(--h)*.62) 0 16px}
+#zb .q::after{inset:3px 3px 3px 0;background:radial-gradient(circle at calc(100% - var(--h)*.28) 50%,#FFF calc(var(--h)*.1),var(--red) calc(var(--h)*.1 + .6px))}
+#zt:empty{display:none}
+#zm{min-height:54px}
+
+/* picker: aisle signs above shelves */
+#g{max-width:720px}
+#g header{background:var(--red);color:#FFF;padding:14px 16px 16px;display:grid;gap:12px;z-index:1}
+#gx{background:#FFF;color:var(--ink);flex:none}
+#gq{width:100%;height:52px;border:0;border-radius:var(--r);padding:0 16px;font:500 18px Fredoka,Arial,sans-serif;color:var(--ink);background:#FFF}
+#gq::placeholder{color:#6B665C;opacity:1}
+#up{color:var(--ink)}
+#gl{overflow-y:auto;overflow-x:clip;padding:0 16px 24px}
+#gl h2{position:sticky;top:0;z-index:2;margin:20px -16px 16px;padding:10px 16px;background:var(--ink);color:#FFF;font-size:var(--t3)}
+#gl>h2:first-child{margin-top:0}
+#gl>div:first-child{padding-top:16px}
+#gl div{margin-inline:-16px;padding-inline:16px}
+#gl button{background:none;padding:0;border-radius:0;font-size:var(--t5);font-weight:500;line-height:1.25;display:flex;flex-direction:column;gap:15px;align-items:stretch;overflow-wrap:anywhere}
+/* chosen: green frame and a tick */
+#gl [aria-pressed=true]{color:var(--grn);font-weight:700}
+#gl [aria-pressed=true] .pic::before{content:"";position:absolute;inset:0;border:4px solid var(--grn);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath fill='%231F7A3A' d='M0 0h32v32H12A12 12 0 0 1 0 20z'/%3E%3Cpath d='m9 15 5 5 9-10' fill='none' stroke='%23FFF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right top no-repeat}
+
+/* ---------- wide: both screens side by side, each scrolls alone ---------- */
+@media(min-width:600px){#prev,#gl div{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}}
+@media(min-width:800px){
+  body{height:100dvh}
+  nav{display:none}
+  main{min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+  [data-solo] main{grid-template-columns:minmax(0,1fr)}
+  body:not([data-solo]) section{display:flex!important}
+  section{overflow-y:auto}
+  section>*{width:100%;max-width:560px;margin-inline:auto;flex-shrink:0}
+  section#par>header{max-width:none;padding-inline:max(var(--pad),calc(50% - 260px))}
+  #track{max-width:520px}
+  #cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #undo{width:calc(100% - 32px);max-width:528px;margin-inline:auto}
+  #end svg~h1{font-size:64px}
+}
+
+/* short phones: the send button stays above the undo strip */
+@media(max-height:700px){#end:has(svg){margin-top:20px;padding-block:16px 20px}#end svg{width:min(100%,28dvh);margin-bottom:12px}#end svg~h1{font-size:52px}#end .btn{margin-top:14px}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ease.css: layout of the quantity, suggestion, category, undo and "already marked" parts */
+#prev{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:18px 12px}
+#prev>div{position:relative;display:flex;flex-direction:column;gap:6px}
+#prev .nm{overflow-wrap:anywhere;flex:1}
+#prev .rm{position:absolute;top:0;inset-inline-end:0;width:48px;height:48px;padding:0;background:none;display:grid;place-items:center}
+#prev .rm svg{box-sizing:content-box;padding:8px;border-radius:50%;background:var(--ink);color:#FFF}
+.qty{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;border:2px solid var(--ink);border-radius:14px}
+.qty button{background:none;padding:0;font-size:26px;line-height:1}.qty output{font-weight:600;font-size:19px}
+#sug,#gcat{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px;margin:-4px}
+#sug button{flex:none;display:flex;align-items:center;gap:8px;max-width:210px;min-height:60px;padding:4px 4px 4px 14px;background:#FFF;font-size:16px;font-weight:500;line-height:1.2;text-align:start}
+#sug .pic{width:52px;height:52px;border-radius:11px;flex:none}
+#sug span:last-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#sug button:focus-visible{outline-color:var(--ink)}
+#gcat button{flex:none;padding:0 16px;background:#FFF;border:2px solid var(--ink);font-size:16px}#gcat [aria-current=true]{background:var(--ink);color:#FFF}
+#gl .pic{position:relative}
+#gl [aria-pressed=true] .pic::after{content:"✓";position:absolute;top:6px;inset-inline-start:6px;width:28px;height:28px;border-radius:50%;background:var(--grn);color:#FFF;display:grid;place-items:center;font:700 18px/1 Fredoka,Arial,sans-serif}
+.oops{background:var(--ink);color:#FFF;border-radius:18px;padding:8px 18px 8px 8px;min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.oops span{overflow-wrap:anywhere}.oops button{background:var(--yel);padding:0 18px;flex:none}
+#oops{position:sticky;bottom:16px;z-index:2;margin:12px 20px 0;width:auto}#gm{margin:10px 16px 16px;flex:none}
+.area{grid-column:1/-1;margin:10px 4px -2px}.area:first-child{margin-top:0}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.card.wide .open{border-bottom:0}.card.wide .b{align-content:center}
+#cards:has(~#done:not([hidden])){padding-bottom:20px}
+#done{margin:0 16px 20px;width:auto;background:#FFF;border-radius:18px}
+#done summary{min-height:56px;padding:14px 18px;font-weight:600;font-size:18px;cursor:pointer}
+#done summary:focus-visible{outline:3px solid #2F6FD0;outline-offset:2px}
+#donel{padding:0 14px}.back{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #E6E2D8}
+.back .pic{width:56px;height:56px;border-radius:14px;flex:none}.back .nm{flex:1;overflow-wrap:anywhere}.back small{display:block;font-size:15px;color:var(--gray)}
+.back button{background:#FFF;border:2px solid var(--ink);padding:0 14px;flex:none}
+#zs{position:absolute;top:16px;inset-inline-end:16px;background:var(--yel);padding:0 16px;display:flex;align-items:center;gap:8px}
+@media(min-width:800px){#oops,#done{width:calc(100% - 40px);margin-inline:auto;max-width:520px}}
+/* fx: motion and touch. :where() keeps these rules weaker than the visual design's own */
+:where(button,.btn){transition:transform .12s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:where(button:not(:disabled),.btn):active{transform:scale(.96)}
+.card .open:active{transform:none}.card .open:active>*{transform:scale(.96)}
+.card{touch-action:pan-y pinch-zoom}
+#kb i,#pb i{transition:none;transform-origin:100% 50%}
+/* child's header: sound button, progress, cart */
+#fxrow{display:flex;align-items:center;gap:12px}#fxrow .bar{flex:1}
+#fxmute{flex:none;width:48px;height:48px;padding:0;display:grid;place-items:center;background:#FFF;border-radius:14px}
+#fxmute svg{width:26px;height:26px}#fxmute .off,#fxmute[aria-pressed=true] .on{display:none}#fxmute[aria-pressed=true] .off{display:block}
+.fxcart{flex:none;position:relative;width:56px;height:48px}.fxcart svg{display:block;width:52px;height:48px}
+.fxcart b{position:absolute;top:-8px;right:-4px;min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:var(--ink);color:#FFF;font:600 16px/26px Fredoka,Arial,sans-serif;text-align:center}
+.fxcart b:empty{display:none}
+.fxpeek{position:fixed;z-index:49;width:76px;height:68px;padding:12px 8px 8px 12px;border-radius:18px;background:var(--yel);border:3px solid var(--ink);pointer-events:none}
+/* the picture on its way to the cart */
+.fxfly,.fxfly>div{position:fixed;pointer-events:none;will-change:transform}.fxfly{z-index:50}
+.fxfly>div{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:#FFF;display:flex;align-items:center;justify-content:center}
+.fxfly img{width:100%;height:100%;object-fit:cover}
+.card.fxflown .open>*{opacity:0}.card.fxwait{opacity:.5}.card.fxout{opacity:0}
+/* swipe: the card's content slides aside over green */
+.card.fxdrag{position:relative;isolation:isolate;background:var(--grn)}
+.card.fxdrag>*{transition:none}
+.card.fxdrag>:not(.open,.fxok){background:var(--fxbg,#FFF)}
+.fxok{position:absolute;z-index:-1;top:0;bottom:0;width:72px;display:grid;place-items:center;pointer-events:none}.fxok svg{width:48px;height:48px}
+#fxconf{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:40}#fxconf i{position:absolute;will-change:transform}
+#kid{overflow-x:clip}@media(min-width:800px){section#kid{overflow-x:hidden}}
+/* dialogs: fade and rise. Browsers without allow-discrete simply close at once */
+dialog{flex-direction:column;opacity:0;transform:translateY(20px)}
+dialog[open]{opacity:1;transform:none;animation:fxopen .2s ease-out}
+dialog:not([open]){pointer-events:none}
+@keyframes fxopen{from{opacity:0;transform:translateY(20px)}}
+@supports (transition-behavior:allow-discrete){dialog:not([open]){transition:opacity .16s ease-in,transform .16s ease-in,display .16s allow-discrete,overlay .16s allow-discrete}}
 </style>
 </head>
 <body>
-<style>
-#brand{min-height:38px;background:var(--ink);color:#FFF;text-align:center;font-weight:600;font-size:18px;padding:12px 12px 4px}[data-solo] #brand{padding-bottom:12px}[data-solo] nav,[data-solo] #par{display:none!important}[data-solo] main{display:block!important}
-.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:16px;font-weight:600;font-size:19px;text-decoration:none;padding:0 20px;color:#FFF!important}.btn:focus-visible{outline:3px solid #2F6FD0;outline-offset:2px}button:disabled{opacity:.45}#old>div,#share{display:grid;gap:10px}
-nav{display:flex;gap:8px;padding:8px 12px;background:var(--ink);position:sticky;top:0;z-index:5}
-nav button{flex:1;background:transparent;color:#FFF}nav button[aria-pressed=true]{background:#FFF;color:var(--ink)}
-main{display:grid}
-section{min-height:calc(100dvh - 102px);display:flex;flex-direction:column;position:relative}
-body[data-v=p] #kid,body[data-v=k] #par{display:none}
-@media(min-width:800px){nav{display:none}main{grid-template-columns:1fr 1fr}section{height:calc(100dvh - 44px);display:flex!important;overflow-y:auto}section>*{width:100%;max-width:560px;margin-inline:auto}section#par>header{max-width:none;padding-inline:max(20px,calc(50% - 260px))}}
-</style>
-<div id="brand">רשימת הקניות של משפחת כהן</div><div id="inst" hidden style="background:var(--ink);padding:8px 16px 10px;color:#FFF;text-align:center"><button id="instb" style="width:100%;min-height:48px;border:0;border-radius:12px;background:var(--yel);color:var(--ink);font:600 18px Fredoka,sans-serif">להתקין בטלפון</button><p id="insth" hidden style="margin:10px 0 0;font-size:16px;line-height:1.5"></p></div><nav><button id="tp">הרשימה</button><button id="tk">המסך של הילד</button></nav>
+<div id="brand">רשימת הקניות של משפחת כהן</div><div id="inst" hidden><button id="instb">להתקין בטלפון</button><p id="insth" hidden></p></div><nav><button id="tp">הרשימה</button><button id="tk">המסך של הילד</button></nav>
 <main>
-<style>
-#par header{background:var(--red);color:#FFF;padding:24px 20px;display:grid;gap:12px}
-textarea{width:100%;height:190px;border:0;border-radius:18px;padding:14px 16px;font:500 18px/1.5 Fredoka,Arial,sans-serif;color:var(--ink);background:#FFF;resize:none}
-.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.card .sp{aspect-ratio:1}#prev .pic{width:100%;height:auto;aspect-ratio:1;padding:0;background:#FFF;min-height:0;font-size:16px}#prev .cam{border:2px dashed var(--dred)}.pic{border:1px solid #E6E2D8}#prev{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px;padding:14px 20px;text-align:center}
-.pic{height:104px;border-radius:18px;display:flex;align-items:center;justify-content:center;overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover}
-.cam{border:2px dashed var(--dred);color:var(--dred);font-weight:600;cursor:pointer;flex-direction:column;gap:4px}
-.cam input{position:absolute;opacity:0;width:1px;height:1px}
-.foot a{color:inherit}#kid .btn{margin-top:18px}.foot{margin-top:auto;padding:12px 20px 24px;display:grid}.dark{background:var(--ink);color:#FFF;min-height:58px;font-size:21px}.line{background:#FFF;border:2px solid var(--ink)}
-.bar{height:14px;border-radius:7px;background:#FFF;overflow:hidden}.bar i{display:block;height:100%;border-radius:7px;transition:width .3s}
-#track{padding:8px 20px}#track div.t{display:flex;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid #E6E2D8}#track .pic{width:52px;height:52px;border-radius:14px;flex:none}#track span{flex:1;overflow-wrap:anywhere}
-</style>
 <section id="par">
-<header><h1 id="ph">רשימה חדשה</h1><label for="list" id="lb">מוצר בכל שורה. אפשר גם מותג, למשל: חלב טרה</label><textarea id="list" placeholder="2 חלב תנובה&#10;לחם&#10;6 עגבניות&#10;קורנפלקס"></textarea><div class="bar" id="pb" style="background:#8F1D16"><i style="background:var(--yel)"></i></div></header>
+<header><h1 id="ph">רשימה חדשה</h1><label for="list" id="lb">מוצר בכל שורה. אפשר גם מותג, למשל: חלב טרה</label><textarea id="list" placeholder="2 חלב תנובה&#10;לחם&#10;6 עגבניות&#10;קורנפלקס"></textarea><div id="sug" role="group" aria-label="הצעות לשורה הזאת" hidden></div><div class="bar" id="pb" style="background:#8F1D16"><i style="background:var(--yel)"></i></div></header>
 <div id="pickrow" style="padding:16px 20px 0;display:grid"><button class="line" id="pick"></button></div><div id="write"><div class="row" style="padding:18px 20px 0"><h2>כך הילד יראה</h2><span id="cnt" style="color:var(--gray)"></span></div><p style="margin:4px 20px 0;color:var(--gray)">תמונה לא מתאימה? נוגעים בה ומחליפים.</p><p id="empty" style="margin:16px 20px;font-size:18px">כותבים את המוצר הראשון למעלה, או בוחרים מהתמונות.</p><div id="prev"></div></div>
-<div id="share" style="padding:18px 20px 6px"><a id="wa" class="btn take" target="_blank" rel="noopener">לשלוח לילד בוואטסאפ</a><button class="line" id="copy">להעתיק קישור</button><input id="url" readonly hidden dir="ltr" aria-label="הקישור לרשימה" style="width:100%;height:44px;font-size:16px;border:1px solid var(--gray);border-radius:10px;padding:0 10px"><p style="margin:0;color:var(--gray);font-size:15px">הילד פותח את הקישור בטלפון ומסמן. בסיום הוא שולח לך הודעה.</p></div><div id="track"></div>
+<div id="oops" class="oops" role="status" hidden><span></span><button>להחזיר</button></div>
+<div id="share" style="padding:18px 20px 6px"><a id="wa" class="btn take" target="_blank" rel="noopener">לשלוח לילד בוואטסאפ</a><button class="line" id="copy">להעתיק קישור</button><input id="url" readonly hidden dir="ltr" aria-label="הקישור לרשימה" style="width:100%;height:44px;font-size:16px;border:1px solid var(--gray);border-radius:10px;padding:0 10px"><p style="margin:0;color:var(--gray);font-size:15px">הילד פותח את הקישור בטלפון ומסמן. בסיום הוא שולח לך הודעה.<span id="livenote"> במכשיר שמחובר לחשבון המשפחתי, הסימונים מופיעים כאן לבד.</span></p></div><div id="track"></div>
 <div id="old" style="padding:20px 20px 0"><h2 style="margin-bottom:12px">רשימות קודמות</h2><div></div></div><div class="foot" style="gap:10px"><button class="dark" id="send">הרשימה מוכנה</button><button class="line" id="back">להוסיף או לשנות</button><button class="line" id="fresh">להתחיל רשימה חדשה</button><p id="net" style="margin:4px 0 0;color:var(--gray);font-size:15px;text-align:center"></p><details style="font-size:14px;color:var(--gray);margin-top:14px"><summary style="cursor:pointer;padding:8px 0">התמונות הן לדוגמה. מי צילם?</summary><ul style="margin:0;padding-inline-start:20px"><li id="off"></li><li>ביצים: <a href="https://commons.wikimedia.org/wiki/File:6-Pack-Chicken-Eggs.jpg">Evan-Amos</a>, נחלת הכלל</li><li>עגבניות: <a href="https://commons.wikimedia.org/wiki/File:Tomato_je.jpg">Softeis</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li>בננות: <a href="https://commons.wikimedia.org/wiki/File:Bananas_white_background_DS.jpg">Augustus Binu</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li>שאר הפירות והירקות: <a href="https://github.com/marcusklasson/GroceryStoreDataset">Marcus Klasson, GroceryStoreDataset</a>, MIT</li></ul><p style="margin:8px 0 0">תמונות Open Food Facts מתפרסמות ברישיון <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. הצילומים נחתכו והוקטנו, ובתמונות החלב הוסר הרקע.</p></details></div>
 </section>
-<style>
-#kid{background:var(--yel)}#kid header{padding:24px 20px 14px;display:grid;gap:12px}
-#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4px 16px 110px}
-.card{background:#FFF;border-radius:22px;overflow:hidden;transition:opacity .3s,transform .3s}.card.go{opacity:0;transform:scale(.8)}
-.card .open{width:100%;border-radius:0;padding:0;display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-bottom:1px solid #E6E2D8}.card img{width:100%;height:100%;object-fit:cover}
-.card .b{padding:10px 12px 12px;display:grid;gap:10px}.card b{font-size:20px;font-weight:600;overflow-wrap:anywhere}.q{color:var(--dred);font-weight:600;white-space:nowrap}
-.take{background:var(--grn);color:#FFF;width:100%}
-#undo{position:sticky;bottom:16px;margin:auto 16px 16px;width:auto;background:var(--ink);color:#FFF;border-radius:18px;padding:8px 18px 8px 8px;display:flex;justify-content:space-between;align-items:center;gap:12px}#undo button{background:var(--yel);padding:0 18px}
-#end{margin:auto;padding:32px 24px;text-align:center;font-size:21px;text-wrap:balance}#end h1{font-size:46px;margin-bottom:12px}#end svg{max-width:100%}
-dialog{border:0;padding:0;margin:0 auto;width:100%;max-width:480px;height:100dvh;max-height:none;background:#FFF;color:var(--ink)}dialog[open]{display:flex;flex-direction:column}
-#zp{flex:1;display:flex;align-items:center;justify-content:center;position:relative}#zp{min-height:0}#zi{width:min(100%,58dvh);aspect-ratio:1;max-height:100%;display:flex;align-items:center;justify-content:center}#zp img{width:100%;height:100%;object-fit:contain}.sp{display:block;width:100%;height:100%;background-size:500% 500%;background-repeat:no-repeat}#zx{position:absolute;top:16px;inset-inline-start:16px;background:var(--ink);color:#FFF;padding:0 18px}
-#zb{padding:24px 20px 28px;display:grid;gap:14px}#zb h1{font-size:38px;overflow-wrap:anywhere}
-</style>
 <section id="kid">
 <header id="kh"><div class="row"><h1>מה להביא?</h1><b id="left"></b></div><div class="bar" id="kb"><i style="background:var(--grn)"></i></div></header>
 <div id="cards"></div>
 <div id="end"></div>
+<details id="done" hidden><summary>מה כבר סימנתי? <b id="donec"></b></summary><div id="donel"></div></details>
 <div id="undo" role="status"><span></span><button>להחזיר</button></div>
 </section>
 </main>
-<style>
-#g{max-width:720px}#g header{position:sticky;top:0;background:#FFF;padding:14px 16px;display:grid;gap:10px;z-index:1;border-bottom:1px solid #E6E2D8}
-#gq{width:100%;height:48px;border:2px solid var(--ink);border-radius:14px;padding:0 14px;font:500 17px Fredoka,Arial,sans-serif;color:var(--ink);background:#FFF}
-#gl{overflow-y:auto;padding:0 16px 24px}#gl h2{padding:18px 0 10px}#gl div{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}
-#gl button{background:none;padding:0;border-radius:18px;font-size:15px;font-weight:500;line-height:1.25;display:flex;flex-direction:column;gap:6px;align-items:stretch}#gl .pic{height:auto;aspect-ratio:1}#gl [aria-pressed=true] .pic{outline:4px solid var(--grn)}#gl [aria-pressed=true]{color:var(--grn);font-weight:700}
-</style>
-<dialog id="g" aria-label="בחירת מוצרים"><header><div class="row" style="align-items:center"><h2 id="gc"></h2><button class="take" id="gx" style="width:auto;padding:0 22px">סיימתי</button></div><input id="gq" type="search" placeholder="למשל: קורנפלקס, שמן זית, גלידה" aria-label="חיפוש מוצר"><label id="up" class="line" style="display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;font-weight:600;cursor:pointer;position:relative"><span id="upt">לצלם או להעלות תמונה שלי</span><input id="upf" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"></label></header><div id="gl" style="flex:1;min-height:0"></div></dialog>
-<dialog id="z" aria-labelledby="zn"><div id="zp"><div id="zi"></div><button id="zx">חזרה</button></div><div id="zb"><div class="row"><h1 id="zn"></h1><span class="q" id="zq" style="font-size:26px"></span></div><div id="zt"></div><button class="take" id="zk" style="min-height:64px;font-size:24px">לקחתי</button><button class="line" id="zm">לא מצאתי</button></div></dialog>
+<dialog id="g" aria-label="בחירת מוצרים"><header><div class="row" style="align-items:center"><h2 id="gc"></h2><button class="take" id="gx" style="width:auto;padding:0 22px">סיימתי</button></div><input id="gq" type="search" placeholder="למשל: קורנפלקס, שמן זית, גלידה" aria-label="חיפוש מוצר"><label id="up" class="line" style="display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;font-weight:600;cursor:pointer;position:relative"><span id="upt">לצלם או להעלות תמונה שלי</span><input id="upf" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"></label><div id="gcat" role="group" aria-label="מעבר לקטגוריה"></div></header><div id="gl" style="flex:1;min-height:0"></div><div id="gm" class="oops" role="status" hidden><span></span><button>להחזיר</button></div></dialog>
+<dialog id="z" aria-labelledby="zn"><div id="zp"><div id="zi"></div><button id="zx">חזרה</button><button id="zs" hidden><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-5v16l-5-5H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>להקשיב</button></div><div id="zb"><div class="row"><h1 id="zn"></h1><span class="q" id="zq" style="font-size:26px"></span></div><div id="zt"></div><button class="take" id="zk" style="min-height:64px;font-size:24px">לקחתי</button><button class="line" id="zm">לא מצאתי</button></div></dialog>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -189,12 +414,17 @@ const sprite=i=>{const j=i%25;return`<span class="sp" role="img" style="backgrou
 const count=n=>n===1?'מוצר אחד':n+' מוצרים';
 const cart=`<svg width="290" height="236" viewBox="0 0 290 236" role="img" aria-label="עגלת קניות מלאה"><image href="svg/pasta.svg" x="62" y="6" width="96" height="96"/><image href="svg/milk.svg" x="122" width="104" height="104"/><image href="svg/banana.svg" x="176" y="26" width="84" height="84"/><image href="svg/tomato.svg" x="92" y="40" width="84" height="84"/><path d="M14 62h26l34 120h156" fill="none" stroke="#22201C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 96h218l-26 72H70z" fill="#D8342B"/><path d="M104 96l8 72M158 96v72M212 96l-8 72M60 132h196" stroke="#FFF" stroke-width="5"/><circle cx="98" cy="214" r="17"/><circle cx="208" cy="214" r="17"/></svg>`;
 // The public address of this app; a list travels inside the link, after the #.
-const APP=location.origin+location.pathname.replace(/index\.html$/,''),NAME='רשימת הקניות של משפחת כהן';
+// OWN is true in the installable copy on GitHub Pages and false in the copy inside Claude. build.py sets it.
+const OWN=true;
+const APP=OWN?location.origin+location.pathname.replace(/index\.html$/,''):'https://claude.ai/artifact/BC6Z1yMuUn8WZbLRbRLgec',NAME='רשימת הקניות של משפחת כהן';
 // S is kept in this browser and, when signed in, lists, pictures and marks also live in the shared database:
 // lists/<id> {at,text,items}, marks/<id> {st}, pins/<name> {n,k}.
 // An item is {n:name,q:quantity,k:picture}. Picture keys: c<number> big catalog, p<number> row of P, a<id> own photo, n none. Only ever append to P and to catalog.json: old lists point at row numbers.
+const toTop=()=>{scrollTo(0,0);for(const i of['par','kid'])document.getElementById(i).scrollTop=0};
+// Every moment worth a reaction is announced here; fx.js listens.
+const say=(t,d={})=>document.dispatchEvent(new CustomEvent('shop:'+t,{detail:d}));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-let S=Object.assign({text:'',mode:'edit',live:null,pin:{}},store.get('cohen-app',{})),past=[],solo=null,M={},last=null,v='p',db=null,assets=null,open=null,busy=false,online='wait';
+let S=Object.assign({text:'',mode:'edit',live:null,pin:{},drafts:[],oops:null},store.get('cohen-app',{})),past=[],solo=null,M={},last=null,v='p',db=null,assets=null,open=null,busy=false,online='wait';
 const save=()=>store.set('cohen-app',S);
 const key=name=>{if(S.pin[name])return S.pin[name];const p=find(name);if(p)return'p'+P.indexOf(p);const c=auto(name);return c>=0?'c'+c:'n'};
 const item=l=>{const m=l.match(/^(\d{1,3})\s+(.+)$/);return{n:m?m[2]:l,q:m?m[1]:'',k:key(m?m[2]:l)}};
@@ -214,14 +444,35 @@ const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
 
 // what the child sees: the list in the link, else the last list that was sent
 let got=store.get('cohen-got',null);const kidList=()=>solo||S.live||got;
-function preview(){const r=items();$('cnt').textContent=count(r.length);$('empty').hidden=r.length>0;$('send').disabled=!r.length;
-  $('prev').innerHTML=r.map(x=>`<div><button class="pic${x.k==='n'?' cam':''}" data-n="${esc(x.n)}" aria-label="להחליף תמונה: ${esc(x.n)}">${x.k==='n'?'לבחור תמונה':img(x.k)}</button><div style="overflow-wrap:anywhere;margin-top:6px">${esc(line(x))}</div></div>`).join('')}
+const X='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',num=x=>x.q===''?1:+x.q;
+// Text edits made by buttons. The textarea stays the source of truth; lines that are not touched stay as typed.
+// A name that itself opens with a number keeps an explicit quantity, or the number would be read as one.
+const row=(n,q)=>(q>1||q===0||/^\d{1,3}\s/.test(n)?q+' ':'')+n,named=l=>l.trim().slice(0,60).replace(/^\d{1,3}\s+(?=.)/,'');
+const setText=t=>{S.text=t;$('list').value=t;save()};
+const append=n=>{const t=S.text.replace(/\s+$/,'');setText((t?t+'\n':'')+row(n,1)+'\n');$('list').scrollTop=1e6};
+const openEnd=t=>t&&!t.endsWith('\n')?t+'\n':t;
+// The last removal or replaced list can be taken back: {m:message, l:[[row number,line]...]} or {m, d:draft id}
+const oops=o=>{S.oops=o;save();bar()};
+const bar=()=>{const o=S.mode==='sent'?null:S.oops;for(const i of['oops','gm']){$(i).hidden=!o||i==='gm'&&!o.g;if(o){$(i).firstChild.textContent=o.m;$(i).lastChild.hidden=!o.l&&!o.d}}};
+const remove=(names,g)=>{const a=S.text.split('\n'),out=a.map((l,i)=>[i,l]).filter(x=>names.includes(named(x[1])));setText(a.filter(l=>!names.includes(named(l))).join('\n'));noSug();oops({m:'הוסר: '+names.join(', '),l:out,g})};
+// a typed list that was never sent is kept aside before another list takes its place
+const stash=()=>{const t=S.text.trim();if(!t||[...past,...S.drafts].some(L=>L.text.trim()===t))return null;const d={id:Date.now(),text:S.text,edit:S.edit||null};S.drafts=[d,...S.drafts].slice(0,5);return d};
+function preview(){const r=items();bar();$('cnt').textContent=count(r.length);$('empty').hidden=r.length>0;$('send').disabled=!r.length;
+  $('prev').innerHTML=r.map(x=>`<div><button class="pic${x.k==='n'?' cam':''}" data-n="${esc(x.n)}" aria-label="להחליף תמונה: ${esc(x.n)}">${x.k==='n'?'לבחור תמונה':img(x.k)}</button><button class="rm" data-n="${esc(x.n)}" data-a="x" aria-label="להסיר: ${esc(x.n)}">${X}</button><div class="nm">${esc(x.n)}</div><div class="qty" role="group" aria-label="כמות: ${esc(x.n)}"><button data-n="${esc(x.n)}" data-a="-" aria-label="פחות"${num(x)<2?' disabled':''}>−</button><output>${num(x)}</output><button data-n="${esc(x.n)}" data-a="+" aria-label="עוד">+</button></div></div>`).join('')}
+// supermarket areas for the child, in walking order, cold ones late so that they stay cold
+const WALK=['ירקות ופירות','מזווה','חטיפים','שתייה','מקרר','מקפיא'],ELSE='עוד מוצרים',spot={};
+const area=x=>spot[x.k+x.n]??=(a=>!a?ELSE:/ירקות|פירות/.test(a)?WALK[0]:a)((x.k[0]==='p'&&P[x.k.slice(1)]||find(x.n)||{}).c);
+const card=(x,w)=>`<div class="card${w?' wide':''}" data-n="${esc(x.n)}"><button class="open" style="background:${tint(x.k)}" aria-label="להגדיל: ${esc(x.n)}">${img(x.k)}</button><div class="b"><div class="row"><b>${esc(x.n)}</b><span class="q">${esc(x.q)}</span></div><button class="take" aria-label="לקחתי ${esc(x.n)}">✓ לקחתי</button></div></div>`;
+const shelves=(all,left)=>all.every(x=>area(x)===ELSE)?left.map(x=>card(x)).join(''):[...WALK,ELSE].map(a=>{const r=left.filter(x=>area(x)===a);return r.length?`<h2 class="area">${a}</h2>`+r.map((x,i)=>card(x,i===r.length-1&&i%2===0)).join(''):''}).join('');
+// what was already marked, built only while it is open
+const fillDone=()=>{const L=kidList(),r=L?L.items.filter(x=>M[x.n]):[];$('done').hidden=!r.length;$('donec').textContent=r.length;
+  $('donel').innerHTML=$('done').open?[...r.filter(x=>M[x.n]==='m'),...r.filter(x=>M[x.n]!=='m')].map(x=>`<div class="back"><span class="pic" style="background:${tint(x.k)}">${img(x.k)}</span><span class="nm">${esc(line(x))}<small>${M[x.n]==='m'?'לא נמצא':'בעגלה'}</small></span><button data-n="${esc(x.n)}" aria-label="להחזיר לרשימה: ${esc(x.n)}">להחזיר</button></div>`).join(''):''};
 function draw(){
   document.body.dataset.v=solo?'k':v;document.body.toggleAttribute('data-solo',!!solo);$('tp').setAttribute('aria-pressed',v==='p');$('tk').setAttribute('aria-pressed',v==='k');
   const sent=S.mode==='sent'&&S.live;
   for(const i of['lb','list','write','send','pickrow'])$(i).hidden=!!sent;for(const i of['pb','track','share','back','fresh'])$(i).hidden=!sent;
-  $('old').hidden=!!sent||!past.length;
-  $('old').lastChild.innerHTML=past.map((L,i)=>`<button class="line" data-i="${i}">${new Date(L.at).toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'numeric'})}, ${count(L.items.length)}</button>`).join('');
+  $('old').hidden=!!sent||!past.length&&!S.drafts.length;
+  $('old').lastChild.innerHTML=S.drafts.map((d,i)=>`<button class="line draft" data-d="${i}">טיוטה שלא נשלחה, ${count(d.text.split('\n').filter(l=>l.trim()).length)}</button>`).join('')+past.map((L,i)=>`<button class="line" data-i="${i}">${new Date(L.at).toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'numeric'})}, ${count(L.items.length)}</button>`).join('');
   if(sent){const a=S.live.items,mk=solo?{}:M,took=a.filter(x=>mk[x.n]==='t').length,any=a.some(x=>mk[x.n]);
     $('ph').textContent=took===a.length?'הכול בעגלה':took?`${took} מתוך ${a.length} בעגלה`:'הרשימה מוכנה';$('pb').firstChild.style.width=took/a.length*100+'%';
     $('wa').href=wa(`${NAME}, ${count(a.length)}:\n${link(S.live)}`);$('url').value=link(S.live);
@@ -231,7 +482,7 @@ function draw(){
   const L=kidList(),all=L?L.items:[],left=all.filter(x=>!M[x.n]),miss=all.filter(x=>M[x.n]==='m'),on=left.length>0;
   $('kh').hidden=$('cards').hidden=!on;$('end').hidden=on;$('left').textContent=left.length===1?'נשאר מוצר אחד':`נשארו ${left.length} מוצרים`;
   $('kb').firstChild.style.width=(all.length?(all.length-left.length)/all.length*100:0)+'%';
-  $('cards').innerHTML=left.map(x=>`<div class="card" data-n="${esc(x.n)}"><button class="open" style="background:${tint(x.k)}" aria-label="להגדיל: ${esc(x.n)}">${img(x.k)}</button><div class="b"><div class="row"><b>${esc(x.n)}</b><span class="q">${esc(x.q)}</span></div><button class="take" aria-label="לקחתי ${esc(x.n)}">✓ לקחתי</button></div></div>`).join('');
+  $('cards').innerHTML=shelves(all,left);fillDone();
   $('end').innerHTML=all.length?`${cart}<h1>סיימת!</h1><p>${miss.length?'לא נמצאו: '+esc(miss.map(x=>x.n).join(', ')):'הכול בעגלה. אפשר ללכת לקופה.'}</p><a class="btn take" target="_blank" rel="noopener" href="${esc(wa(miss.length?'סיימתי! לא מצאתי: '+miss.map(x=>x.n).join(', '):'סיימתי! הכול בעגלה.'))}">לשלוח הודעה להורים</a>`:'<h1>עוד אין רשימה</h1><p>הרשימה תופיע כאן אחרי ששולחים אותה.</p>';
   $('undo').hidden=!last;if(last)$('undo').firstChild.textContent=(M[last]==='m'?'לא נמצא: ':'בעגלה: ')+last;
 }
@@ -239,53 +490,92 @@ function draw(){
 let writing=Promise.resolve();
 const saveMarks=()=>{const L=kidList();if(!L)return;store.set('cohen-m-'+L.id,M);if(db){const id=L.id,st={...M};writing=writing.then(()=>db.doc('marks/'+id).set({st,at:Date.now()})).catch(()=>{})}};
 let offMarks=null,offList=null,watched=null;
-const watch=()=>{const L=kidList(),id=L?L.id:null;if(id!==watched){watched=id;last=null;M=id?store.get('cohen-m-'+id,{}):{};offMarks&&offMarks();offList&&offList();offMarks=offList=null}
+const watch=()=>{const L=kidList(),id=L?L.id:null;if(id!==watched){watched=id;last=null;$('done').open=false;M=id?store.get('cohen-m-'+id,{}):{};offMarks&&offMarks();offList&&offList();offMarks=offList=null}
   if(!db||!id||offMarks)return;
   offMarks=db.doc('marks/'+id).onSnapshot(s=>{if(s.metadata.fromCache||busy)return;if(s.exists){M={...(s.data().st||{})};store.set('cohen-m-'+id,M);if(last&&!M[last])last=null;draw()}else if(Object.keys(M).length)saveMarks()},()=>{});
   if(solo)offList=db.doc('lists/'+id).onSnapshot(s=>{if(s.exists&&!s.metadata.fromCache&&solo){solo={id,items:s.data().items.map(x=>({...x}))};draw()}},()=>{})};
-function mark(n,k){if(busy)return;busy=true;const c=[...document.querySelectorAll('.card')].find(e=>e.dataset.n===n);c&&c.classList.add('go');setTimeout(()=>{busy=false;M[n]=k;last=n;saveMarks();draw()},300)}
+function mark(n,k){if(busy)return;busy=true;const c=[...document.querySelectorAll('.card')].find(e=>e.dataset.n===n);c&&c.classList.add('go');say(k==='t'?'taken':'missing',{name:n,card:c});setTimeout(()=>{busy=false;M[n]=k;last=n;saveMarks();draw();if(kidList().items.every(x=>M[x.n]))say('finished',{missing:kidList().items.filter(x=>M[x.n]==='m').length})},300)}
 
-$('list').addEventListener('input',e=>{S.text=e.target.value;save();preview()});
+// Suggestions for the line being typed. at = its row number.
+let at=-1;const noSug=()=>{at=-1;$('sug').hidden=true;$('sug').innerHTML=''};
+const suggest=()=>{const t=$('list').value,i=t.slice(0,$('list').selectionStart).split('\n').length-1,l=(t.split('\n')[i]||'').trim(),name=l?item(l).n:'',q=norm(name);if(q.length<2)return noSug();
+  const have=new Set(items().map(x=>x.n)),seen=new Set(),hit=p=>p.k.some(k=>norm(k).startsWith(q))?0:norm(p.n+' '+p.t).split(' ').some(w=>w.startsWith(q))?1:2;
+  const r=[...P.map((p,i)=>({k:'p'+i,n:p.n,h:hit(p)})).filter(x=>x.h<2).sort((a,b)=>a.h-b.h),...search(name).slice(0,12).map(x=>({k:'c'+x.x.i,n:x.x.n}))].filter(x=>!have.has(x.n)&&!seen.has(norm(x.n))&&seen.add(norm(x.n))).slice(0,8);
+  if(!r.length)return noSug();at=i;$('sug').innerHTML=r.map(x=>`<button data-k="${x.k}" data-n="${esc(x.n)}"><span class="pic">${img(x.k)}</span><span>${esc(x.n)}</span></button>`).join('');$('sug').hidden=false;$('sug').scrollLeft=0;
+  // stay above the phone's keyboard
+  const w=self.visualViewport,o=w?$('sug').getBoundingClientRect().bottom+10-w.offsetTop-w.height:0;if(o>0&&innerWidth<800)scrollBy(0,o)};
+$('list').addEventListener('input',e=>{S.text=e.target.value;S.oops=null;save();preview();suggest()});
+$('list').addEventListener('click',suggest);
+$('sug').onmousedown=e=>e.preventDefault(); // keeps the keyboard open
+$('sug').onclick=e=>{const b=e.target.closest('button');if(!b||at<0)return;const{k,n}=b.dataset,a=S.text.split('\n'),q=item(a[at].trim()).q;
+  a[at]=row(n,q===''?1:+q);if(key(n)!==k)pin(n,k);const end=a.slice(0,at+1).join('\n').length,tail=at===a.length-1;if(tail)a.push('');say('added',{name:n,el:b});
+  setText(a.join('\n'));noSug();preview();$('list').focus({preventScroll:true});$('list').setSelectionRange(end+tail,end+tail);if(tail)$('list').scrollTop=1e6};
 // The chooser. swap = a name whose picture is being changed; otherwise taps add products to the list or remove them.
 let swap=null;
 const pin=(n,k)=>{S.pin[n]=k;save();if(db)db.doc('pins/'+enc(n).slice(0,190)).set({n,k}).catch(()=>{})};
 const cell=(k,n,on)=>`<button data-k="${k}" aria-pressed="${on}"><span class="pic">${img(k)}</span>${esc(n)}</button>`;
 const gallery=()=>{const t=$('gq').value.trim(),q=norm(t),own=P.filter(p=>!q||norm(p.k.join(' ')+' '+p.t).includes(q)),big=q?search(t).slice(0,90):[],on=new Set(swap===null?items().map(x=>x.k):[]);
   $('gc').textContent=swap===null?count(items().length)+' ברשימה':'איזו תמונה מתאימה?';$('up').style.display=swap!==null&&assets?'flex':'none';
-  let h='';for(const c of[...new Set(own.map(p=>p.c))])h+=(q?'':`<h2>${c}</h2>`)+`<div>${own.filter(p=>p.c===c).map(p=>{const k='p'+P.indexOf(p);return cell(k,p.n,on.has(k))}).join('')}</div>`;
+  let h='';for(const c of[...new Set(own.map(p=>p.c))])h+=(q?'':`<h2 data-c="${c}">${c}</h2>`)+`<div>${own.filter(p=>p.c===c).map(p=>{const k='p'+P.indexOf(p);return cell(k,p.n,on.has(k))}).join('')}</div>`;
   if(big.length)h+=`<h2>${own.length?'עוד מוצרים':'מוצרים'}</h2><div>${big.map(r=>cell('c'+r.x.i,r.x.n,on.has('c'+r.x.i))).join('')}</div>`;
-  $('gl').innerHTML=(q?'':`<p style="margin:14px 0 0">אלה הנפוצים. בחיפוש יש עוד ${C.length.toLocaleString('he')} מוצרים מהסופר.</p>`)+(h||'<p>לא נמצא מוצר כזה.</p>');$('gl').scrollTop=0};
-const openG=n=>{swap=n;$('gq').value=n||'';$('upt').textContent='לצלם או להעלות תמונה שלי';gallery();$('g').showModal();if(n===null)$('gx').focus()};
+  $('gl').innerHTML=(q?'':`<p style="margin:14px 0 0">אלה הנפוצים. בחיפוש יש עוד ${C.length.toLocaleString('he')} מוצרים מהסופר.</p>`)+(h||'<p>לא נמצא מוצר כזה.</p>');$('gl').scrollTop=0;$('gcat').hidden=!!q;here()};
+$('gcat').innerHTML=[...new Set(P.map(p=>p.c))].map(c=>`<button data-c="${c}">${c}</button>`).join('');
+// marks the category that is on screen
+const here=()=>{if($('gcat').hidden)return;const y=$('gl').getBoundingClientRect().top+40,end=$('gl').scrollTop>0&&$('gl').scrollTop+$('gl').clientHeight>=$('gl').scrollHeight-2,h=[...$('gl').querySelectorAll('h2')],c=(end?h.at(-1):h.filter(x=>x.getBoundingClientRect().top<=y).pop()||h[0])?.dataset.c;
+  for(const b of $('gcat').children){const on=b.dataset.c===c;if(on===(b.getAttribute('aria-current')==='true'))continue;b.setAttribute('aria-current',on);if(on){const g=$('gcat'),r=b.getBoundingClientRect(),f=g.getBoundingClientRect();g.scrollLeft+=r.left<f.left?r.left-f.left-16:r.right>f.right?r.right-f.right+16:0}}};
+$('gl').addEventListener('scroll',here,{passive:true});
+$('gcat').onclick=e=>{const b=e.target.closest('button');if(!b)return;const h=[...$('gl').querySelectorAll('h2')].find(x=>x.dataset.c===b.dataset.c);if(h)$('gl').scrollTop+=h.getBoundingClientRect().top-$('gl').getBoundingClientRect().top};
+const ticks=()=>{const on=new Set(items().map(x=>x.k));for(const b of $('gl').querySelectorAll('button[data-k]'))b.setAttribute('aria-pressed',on.has(b.dataset.k));$('gc').textContent=count(items().length)+' ברשימה'};
+const openG=n=>{swap=n;$('gq').value=n||'';$('upt').textContent='לצלם או להעלות תמונה שלי';if(S.oops&&S.oops.g)S.oops=null;bar();gallery();$('g').showModal();here();if(n===null)$('gx').focus()};
 $('pick').onclick=()=>openG(null);$('gx').onclick=()=>$('g').close();$('gq').oninput=gallery;
-$('prev').onclick=e=>{const b=e.target.closest('button');if(b)openG(b.dataset.n)};
+$('prev').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{n,a}=b.dataset;if(!a)return openG(n);
+  if(a==='x'){remove([n]);preview();say('removed',{name:n,el:b});return $('oops').lastChild.focus({preventScroll:true})}
+  // only this tile changes, so the pressed button stays in place
+  const x=items().find(x=>x.n===n),q=Math.min(999,Math.max(1,num(x)+(a==='+'?1:-1))),l=S.text.split('\n'),i=l.findIndex(t=>named(t)===n);l[i]=row(n,q);setText(l.join('\n'));
+  const g=b.parentNode;g.children[1].textContent=q;g.firstChild.disabled=q<2;if(b.disabled)g.lastChild.focus()};
+$('oops').lastChild.onclick=$('gm').lastChild.onclick=()=>{const o=S.oops;if(!o)return;S.oops=null;noSug();
+  if(o.d){const i=S.drafts.findIndex(d=>d.id===o.d);if(i>=0)return useDraft(i)}
+  else if(o.l){const a=S.text.split('\n');for(const[i,l]of o.l)a.splice(Math.min(i,a.length),0,l);setText(a.join('\n'))}
+  save();preview();if($('g').open)ticks()};
 $('upf').onchange=async e=>{const f=e.target.files[0],n=swap;e.target.value='';if(!f||n===null||!assets)return;$('upt').textContent='מעלה את התמונה...';
   try{const b=await createImageBitmap(f),s=Math.min(1,900/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext('2d').drawImage(b,0,0,c.width,c.height);
     const r=await assets.upload(await new Promise(d=>c.toBlob(d,'image/jpeg',.85)));pin(n,'a'+r.id);$('g').close();draw()}catch{$('upt').textContent='ההעלאה לא הצליחה. לנסות שוב'}};
 $('gl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,n=k[0]==='c'?C[k.slice(1)].n:P[k.slice(1)].n;
   if(swap!==null){pin(swap,k);$('g').close();return draw()}
-  const gone=items().filter(x=>x.k===k).map(x=>x.n);if(gone.length)S.text=parse().filter(l=>!gone.includes(item(l).n)).join('\n');else{if(key(n)!==k)pin(n,k);S.text=[...parse(),n].join('\n')}
-  $('list').value=S.text;save();b.setAttribute('aria-pressed',!gone.length);$('gc').textContent=count(items().length)+' ברשימה';preview()};
+  const gone=items().filter(x=>x.k===k).map(x=>x.n);if(gone.length)remove(gone,1);else{if(key(n)!==k)pin(n,k);if(!items().some(x=>x.n===n))append(n);noSug();oops({m:`נוסף: ${n}. נגיעה נוספת מסירה.`,g:1})}
+  ticks();say(gone.length?'removed':'added',{name:n,el:b});preview()};
+$('g').addEventListener('close',()=>{if(S.oops&&S.oops.g&&!S.oops.l)oops(null)});
 $('pick').textContent='לבחור מוצרים מתמונות';
 $('off').innerHTML='מוצרים ארוזים: <a href="https://world.openfoodfacts.org">Open Food Facts</a>, צולמו בידי גולשים';
 
 // sending: an edited list keeps its id, so what was already taken stays taken
 const put=L=>{if(db)db.doc('lists/'+L.id).set({at:L.at,text:L.text,items:L.items}).catch(()=>{online='off';draw()})};
 $('send').onclick=()=>{const a=items();if(!a.length)return;const id=S.edit||[...crypto.getRandomValues(new Uint8Array(8))].map(x=>(x%36).toString(36)).join('');
-  S.live={id,at:Date.now(),text:S.text,items:a};S.edit=null;S.mode='sent';past=[S.live,...past.filter(L=>L.id!==id)].slice(0,12);store.set('cohen-past',past);save();put(S.live);watch();draw();scrollTo(0,0)};
-$('back').onclick=()=>{S.text=S.live.text;S.edit=S.live.id;S.mode='edit';$('list').value=S.text;save();draw();scrollTo(0,0)};
-$('fresh').onclick=()=>{S.text='';S.edit=null;S.mode='edit';$('list').value='';save();draw();scrollTo(0,0);$('list').focus()};
-$('old').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.text=past[b.dataset.i].text;S.edit=null;$('list').value=S.text;save();draw();scrollTo(0,0)};
+  S.live={id,at:Date.now(),text:S.text,items:a};S.edit=null;S.oops=null;S.drafts=S.drafts.filter(d=>d.text.trim()!==S.text.trim());noSug();S.mode='sent';past=[S.live,...past.filter(L=>L.id!==id)].slice(0,12);store.set('cohen-past',past);save();put(S.live);watch();draw();toTop();say('ready',{count:a.length})};
+$('back').onclick=()=>{S.text=openEnd(S.live.text);S.edit=S.live.id;S.mode='edit';$('list').value=S.text;save();draw();toTop()};
+$('fresh').onclick=()=>{S.text='';S.edit=null;S.mode='edit';$('list').value='';save();draw();toTop();$('list').focus()};
+const useDraft=i=>{const d=S.drafts.splice(i,1)[0];swapTo(d.text,d.edit)};
+const swapTo=(t,edit)=>{const d=stash();S.edit=edit;S.text=openEnd(t);$('list').value=S.text;S.oops=d?{m:'הטיוטה שלך נשמרה',d:d.id}:null;save();noSug();draw();toTop()};
+$('old').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d)useDraft(+b.dataset.d);else swapTo(past[b.dataset.i].text,null)};
 $('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($('url').value)}catch{ok=false}$('url').hidden=ok;if(!ok)$('url').select();$('copy').textContent=ok?'הקישור הועתק':'להעתיק מהשורה למטה';setTimeout(()=>$('copy').textContent='להעתיק קישור',2500)};
-$('tp').onclick=()=>{v='p';draw();scrollTo(0,0)};$('tk').onclick=()=>{v='k';draw();scrollTo(0,0)};
+$('tp').onclick=()=>{v='p';draw();toTop()};$('tk').onclick=()=>{v='k';draw();toTop()};
 $('cards').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=b.closest('.card').dataset.n;if(b.className==='take')return mark(n,'t');
-  const x=kidList().items.find(x=>x.n===n);open=n;$('zp').style.background=tint(x.k);$('zi').innerHTML=img(x.k);$('zn').textContent=n;$('zq').textContent=x.q;$('zt').textContent=note(x.k);$('z').showModal()};
+  const x=kidList().items.find(x=>x.n===n);open=n;$('zp').style.background=tint(x.k);$('zi').innerHTML=img(x.k);$('zn').textContent=n;$('zq').textContent=x.q;$('zt').textContent=note(x.k);hear();$('z').showModal()};
 $('zx').onclick=()=>$('z').close();$('zk').onclick=()=>{$('z').close();mark(open,'t')};$('zm').onclick=()=>{$('z').close();mark(open,'m')};
-$('undo').lastChild.onclick=()=>{delete M[last];last=null;saveMarks();draw()};
+const putBack=n=>{if(busy||!M[n])return;say('undone',{name:n});delete M[n];if(last===n)last=null;saveMarks();draw()};
+$('undo').lastChild.onclick=()=>putBack(last);
+$('done').ontoggle=fillDone;$('donel').onclick=e=>{const b=e.target.closest('button');if(b){putBack(b.dataset.n);if(!$('done').hidden)$('done').firstElementChild.focus({preventScroll:true})}};
+// reading a product aloud, only where the device has a Hebrew voice
+const tts=self.speechSynthesis,voice=()=>{try{return tts&&self.SpeechSynthesisUtterance&&tts.getVoices().find(x=>/^(he|iw)\b/i.test(x.lang.replace('_','-')))}catch{}};
+const hear=()=>{$('zs').hidden=!voice()};hear();if(tts&&tts.addEventListener)tts.addEventListener('voiceschanged',hear);
+$('zs').onclick=()=>{const x=kidList().items.find(x=>x.n===open),o=voice();if(!x||!o)return;const u=new SpeechSynthesisUtterance(line(x)+'. '+note(x.k));u.lang='he-IL';u.voice=o;u.rate=.9;tts.cancel();tts.speak(u)};
+$('z').addEventListener('close',()=>{if(tts)tts.cancel()});
 
-const route=()=>{solo=unlink(location.hash);if(solo){got=solo;store.set('cohen-got',got)}else if(got&&!S.live&&!S.text)v='k';watch();draw()};
+const route=()=>{solo=unlink(location.hash);if(solo){got=solo;store.set('cohen-got',got)}else if(got&&!S.live&&!S.text)v='k'; // a phone that only ever received a list opens on it
+  watch();draw()};
 addEventListener('hashchange',route);
 past=store.get('cohen-past',[]);$('list').value=S.text;route();
-fetch('catalog.json').then(r=>r.json()).then(a=>{load(a);for(const k in memo)delete memo[k];draw();if($('g').open)gallery()}).catch(()=>{});
+fetch('catalog.json').then(r=>r.json()).then(a=>{load(a);for(const o of[memo,spot])for(const k in o)delete o[k];draw();if($('g').open)gallery()}).catch(()=>{});
 (async()=>{const c=self.claude;if(!c||!c.use){online='off';return draw()}
   const slow=setTimeout(()=>{if(online==='wait'){online='off';draw()}},10000);
   const [d,u]=await Promise.all([c.use('db').catch(()=>null),c.use('user').catch(()=>null)]);
@@ -298,13 +588,153 @@ fetch('catalog.json').then(r=>r.json()).then(a=>{load(a);for(const k in memo)del
     if(local&&!past.some(L=>L.id===local.id)&&local.at>(past[0]?past[0].at:0)){past=[local,...past];put(local)}
     const top=past[0];if(top&&(!local||top.at>local.at||top.id===local.id)){S.live=top;if(!local&&!S.text&&Date.now()-top.at<864e5)S.mode='sent';save()}watch();draw()},()=>{clearTimeout(slow);online='off';draw()});
 })();
-
+$('livenote').hidden=OWN;
+if(OWN){
 // installing: Android offers a prompt, iPhone needs the share menu
 let ask=null;const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('inst').hidden=false});addEventListener('appinstalled',()=>{$('inst').hidden=true});
 if(!app&&(ios||/Android/.test(navigator.userAgent)))$('inst').hidden=false;
 $('instb').onclick=async()=>{if(ask){ask.prompt();await ask.userChoice;ask=null;return}$('insth').hidden=false;$('insth').textContent=ios?'באייפון: לוחצים על כפתור השיתוף של הדפדפן, ואז "הוספה למסך הבית".':'פותחים את תפריט הדפדפן (שלוש נקודות) ובוחרים "התקנת האפליקציה" או "הוספה למסך הבית".'};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),on=(t,f)=>document.addEventListener('shop:'+t,e=>{try{f(e.detail||{})}catch(x){console.warn('fx',x)}});
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const play=(el,frames,duration,easing='cubic-bezier(.2,.8,.3,1)',more)=>el&&el.animate&&!calm()?el.animate(frames,{duration,easing,...more}):null;
+const pop=(el,s=1.12)=>play(el,[{transform:'none'},{transform:`scale(${s})`,offset:.4},{transform:'none'}],240,'ease-out');
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch{}};
+const cards=$('cards'),kh=$('kh'),kb=$('kb'),all=()=>cards?[...cards.querySelectorAll('.card')]:[],cardOf=n=>all().find(c=>c.dataset.n===n);
+document.addEventListener('touchstart',()=>{},{passive:true}); // iPhone shows :active only when someone listens
+
+// ---- sounds: [start s, from Hz, to Hz, length s, level]. The audio context is made by the first sound, which always follows a tap.
+const TONES={taken:[[0,620,930,.11,.09]],missing:[[0,330,262,.16,.08]],undone:[[0,780,520,.11,.07]],finished:[[.05,523,523,.16,.08],[.17,659,659,.16,.08],[.29,784,784,.16,.08],[.41,1047,1047,.34,.08]]};
+let mute=read('cohen-mute',false)===true,ac=null,rest;
+const sound=t=>{if(mute||navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;
+  try{ac=ac||new(self.AudioContext||self.webkitAudioContext)();
+    const go=()=>{if(mute)return;for(const[at,a,b,len,vol]of TONES[t]){const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+at+.005;o.type='sine';
+      o.frequency.setValueAtTime(a,s);o.frequency.exponentialRampToValueAtTime(b,s+len*.7);
+      g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(vol,s+.012);g.gain.exponentialRampToValueAtTime(.0001,s+len);
+      o.connect(g).connect(ac.destination);o.start(s);o.stop(s+len+.02)}};
+    clearTimeout(rest);rest=setTimeout(()=>ac.suspend().catch(()=>{}),4000); // lets the phone's audio sleep
+    ac.state==='running'?go():ac.resume().then(go).catch(()=>{})}catch{}};
+
+// ---- child's header: mute, progress bar, cart
+const CART='<svg viewBox="0 0 52 48" aria-hidden="true"><path d="M3 9h6l8 27h26" fill="none" stroke="#22201C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 14h38l-5 17H16z" fill="#D8342B"/><circle cx="21" cy="42" r="4.5" fill="#22201C"/><circle cx="39" cy="42" r="4.5" fill="#22201C"/></svg><b></b>';
+const NOTE='<path d="M9 18V5l11-2v13" fill="none" stroke="#22201C" stroke-width="2.4" stroke-linejoin="round"/><circle cx="6" cy="18" r="3.2" fill="#22201C"/><circle cx="17" cy="16" r="3.2" fill="#22201C"/>';
+let cart=null,peek=null,peekEnd,fliers=new Set(),lost=new Set();
+if(kh){const row=document.createElement('div');row.id='fxrow';
+  row.innerHTML=`<button id="fxmute" type="button" aria-label="להשתיק צלילים" aria-pressed="${mute}"><svg class="on" viewBox="0 0 24 24" aria-hidden="true">${NOTE}</svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true">${NOTE}<path d="M3 2l18 20" stroke="#FFF" stroke-width="6"/><path d="M3 2l18 20" stroke="#D8342B" stroke-width="3" stroke-linecap="round"/></svg></button><div class="fxcart" id="fxcart" role="img">${CART}</div>`;
+  if(kb&&kb.parentNode===kh){kh.insertBefore(row,kb);row.insertBefore(kb,row.lastChild)}else kh.append(row);
+  cart=$('fxcart');
+  $('fxmute').onclick=()=>{mute=!mute;$('fxmute').setAttribute('aria-pressed',mute);try{localStorage.setItem('cohen-mute',JSON.stringify(mute))}catch{}if(!mute)sound('taken')}}
+// how many are in the cart: from the saved marks, else from the progress bar less what was not found
+const inCart=()=>{const app=read('cohen-app',null),got=read('cohen-got',null),L=/^#l-/.test(location.hash)?got:app&&app.live||got,m=L&&L.id&&read('cohen-m-'+L.id,null);
+  if(m&&L.items)return L.items.filter(x=>m[x.n]==='t').length;
+  const p=kb&&kb.firstElementChild?parseFloat(kb.firstElementChild.style.width)/100:0,left=all().length;return p>0&&p<1?Math.max(0,Math.round(left/(1-p))-left-lost.size):0};
+const tally=()=>{if(!cart)return;const n=Math.max(0,inCart()-[...fliers].filter(f=>f.saved).length);for(const c of[cart,peek])if(c)c.lastChild.textContent=n||'';
+  cart.setAttribute('aria-label',n===1?'מוצר אחד בעגלה':n?n+' מוצרים בעגלה':'העגלה ריקה')};
+const bump=c=>c&&play(c.firstChild,[{transform:'none'},{transform:'translateY(4px) scale(1.18,.9)',offset:.3},{transform:'translateY(-4px) rotate(-7deg) scale(1.06)',offset:.6},{transform:'none'}],280,'ease-out');
+
+// the bars: app.js sets the width at once, the eye sees a scale
+for(const id of['kb','pb']){const i=$(id)&&$(id).firstElementChild;if(!i)continue;let was=parseFloat(i.style.width)||0,a=null;
+  new MutationObserver(()=>{const now=parseFloat(i.style.width)||0;if(now===was)return;const old=was;was=now;if(!now||!i.offsetWidth)return;
+    const m=getComputedStyle(i).transform.match(/^matrix\(([^,]+)/),s=m?+m[1]:1;a&&a.cancel();a=play(i,[{transform:`scaleX(${s*old/now})`},{transform:'none'}],380)}).observe(i,{attributes:true,attributeFilter:['style']})}
+
+// ---- the picture flies to the cart; when the header is scrolled away a small cart peeks in at the corner
+const navEnd=()=>{const n=document.querySelector('nav');return n&&n.offsetHeight?Math.max(0,n.getBoundingClientRect().bottom):0};
+const target=()=>{const r=cart.getBoundingClientRect(),top=Math.max(navEnd(),$('kid')?$('kid').getBoundingClientRect().top:0);if(!peek&&r.width&&r.top>=top&&r.bottom<=innerHeight)return cart;
+  clearTimeout(peekEnd);if(!peek){peek=document.createElement('div');peek.className='fxcart fxpeek';peek.setAttribute('aria-hidden','true');peek.innerHTML=CART;
+    const k=$('kid').getBoundingClientRect();peek.style.left=Math.max(12,k.left+12)+'px';peek.style.top=Math.max(0,top)+12+'px';document.body.append(peek);tally();
+    play(peek,[{transform:'translateY(-90px)',opacity:0},{transform:'none',opacity:1}],180)}
+  peekEnd=setTimeout(()=>{const p=peek;peek=null;const a=play(p,[{opacity:1},{opacity:0}],160,'ease-in',{fill:'forwards'});a?setTimeout(()=>p.remove(),170):p.remove()},1400);return peek};
+let from=null; // where the enlarged picture was, when the mark came from the dialog
+const fly=(name,card)=>{const pic=card&&card.querySelector('.open img,.open .sp,.open b');if(!cart||!pic||calm()||!pic.animate)return;
+  const r=from||card.querySelector('.open').getBoundingClientRect();if(!r.width)return;
+  const c=target(),t=c.firstChild.getBoundingClientRect(),f=document.createElement('div'),last=!all().some(x=>!x.classList.contains('go')),ms=last?300:460;
+  const py=c===peek?peek.offsetTop+32:t.top+t.height/2,dx=t.left+t.width/2-r.left-r.width/2,dy=py-r.top-r.height/2,end=Math.min(.3,34/r.width);
+  f.className='fxfly';f.setAttribute('aria-hidden','true');f.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;f.innerHTML='<div></div>';f.firstChild.append(pic.cloneNode(true));
+  document.body.append(f);card.classList.add('fxflown');
+  const me={name,saved:false,end(ok){if(!fliers.delete(me))return;f.remove();tally();if(ok){bump(cart);bump(peek)}}};fliers.add(me);
+  f.animate([{transform:'none'},{transform:`translateX(${dx}px)`}],{duration:ms,easing:'cubic-bezier(.45,.05,.75,.9)',fill:'forwards'});
+  f.firstChild.animate([{transform:'none',easing:'ease-out'},{transform:`translateY(${dy*.12-10}px) scale(.92)`,offset:.22,easing:'cubic-bezier(.3,.2,.5,1)'},{transform:`translateY(${dy}px) scale(${end})`}],{duration:ms,fill:'forwards'});
+  setTimeout(()=>me.end(true),ms)}; // a timer, so that nothing can leave a picture behind
+
+// ---- gliding: layout places before and after a redraw
+const GLIDE=270;let places=null,going=null,goingAt=0,back=null,queue=[],held=null,moving=new Map();
+const parts=()=>{const m=new Map();if(!cards)return m;for(const c of cards.children)if(!c.matches('.card')&&!c.querySelector('.card'))m.set('h:'+c.textContent,c);for(const c of all())m.set('c:'+c.dataset.n,c);return m};
+const shoot=()=>{places=new Map();if(cards.offsetParent!==null)for(const[k,e]of parts())places.set(k,[e.offsetLeft,e.offsetTop])};
+const busy=()=>going!==null&&performance.now()-goingAt<700;
+const redrawn=()=>{const now=performance.now(),P=parts();
+  if(places&&(back!==null||!P.has('c:'+going))){const jobs=[];moving.clear();
+    for(const[k,e]of P){const o=places.get(k);if(!o)continue;const dx=o[0]-e.offsetLeft,dy=o[1]-e.offsetTop;if(!dx&&!dy)continue;const r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0||r.top+dy<innerHeight&&r.bottom+dy>0)jobs.push([k,[{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}]])}
+    for(const[k,fr]of jobs){const a=play(P.get(k),fr,GLIDE);if(a)moving.set(k,{fr,t:now})}
+    if(back!==null){const e=P.get('c:'+back);if(e&&e.animate)calm()?e.animate([{opacity:0},{opacity:1}],160):play(e,[{transform:'scale(.7)',opacity:0},{transform:'scale(1.04)',opacity:1,offset:.7},{transform:'none',opacity:1}],280,'ease-out')}
+    back=null;places=going!==null&&P.has('c:'+going)?places:null}
+  else for(const[k,m]of moving){const e=P.get(k),t=now-m.t;if(!e||t>=GLIDE){moving.delete(k);continue}const a=play(e,m.fr,GLIDE);if(a)a.currentTime=t} // an unrelated redraw: carry on
+  if(going!==null&&!P.has('c:'+going)){for(const f of fliers)if(f.name===going)f.saved=true;going=null}
+  queue=queue.filter(q=>P.has('c:'+q.n));for(const q of queue)P.get('c:'+q.n).classList.add(q.out?'fxout':'fxwait');
+  rebind();tally();drain()};
+// app.js ignores marks for 300 ms after each one; they wait here instead of being lost
+const drain=()=>{if(busy())return;going=null;if(held){const b=held;held=null;if($('z')&&$('z').open)return b.click()}
+  const q=queue.shift(),c=q&&cardOf(q.n);if(c){c.classList.remove('fxwait');c.querySelector('.take').click()}else if(q)drain()};
+if(cards){new MutationObserver(()=>{try{redrawn()}catch(x){console.warn('fx',x)}}).observe(cards,{childList:true});
+  cards.addEventListener('click',e=>{const b=e.target.closest('.take'),c=b&&b.closest('.card');if(!c||!busy())return;e.stopPropagation();const n=c.dataset.n;
+    if(n!==going&&!queue.some(q=>q.n===n)){queue.push({n,out:c.classList.contains('fxdrag')});c.classList.add('fxwait');buzz(12)}},true);tally()}
+for(const id of['zk','zm']){const b=$(id);b&&b.addEventListener('click',e=>{if(busy()){e.stopImmediatePropagation();held=b;return}
+  if(id==='zk'){const r=$('zi')&&$('zi').getBoundingClientRect();from=r&&r.width?r:null;setTimeout(()=>from=null)}},true)}
+
+const marked=(t,{name,card})=>{going=name;goingAt=performance.now();shoot();if(t==='taken'){lost.delete(name);fly(name,card);buzz(18)}else{lost.add(name);buzz([12,50,12])}sound(t);
+  setTimeout(()=>{if(going===name&&!busy())drain()},720)};
+on('taken',d=>marked('taken',d));on('missing',d=>marked('missing',d));
+on('undone',({name})=>{for(const f of[...fliers])if(f.name===name)f.end(false);lost.delete(name);shoot();back=name;sound('undone');buzz(10)});
+
+// ---- swipe a card sideways = the same as its button
+let d=null,ate=null;
+const OK='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 25l10 10 19-22" fill="none" stroke="#FFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const kids=c=>[...c.children].filter(x=>x.className!=='fxok');
+const dress=c=>{if(!c.classList.contains('fxdrag')){c.style.setProperty('--fxbg',getComputedStyle(c).backgroundColor);c.classList.add('fxdrag')}
+  let o=c.querySelector('.fxok');if(!o){o=document.createElement('span');o.className='fxok';o.innerHTML=OK;c.append(o)}return o};
+const undress=c=>{c.classList.remove('fxdrag');c.style.removeProperty('--fxbg');c.querySelectorAll('.fxok').forEach(o=>o.remove());kids(c).forEach(k=>k.style.transform='')};
+const slide=()=>{const o=dress(d.c),x=d.dx,p=Math.min(1,Math.abs(x)/d.need);kids(d.c).forEach(k=>k.style.transform=`translateX(${x}px)`);
+  o.style.left=x>0?'0':'auto';o.style.right=x>0?'auto':'0';o.firstChild.style.transform=`scale(${p<1?.4+p*.4:1})`;o.firstChild.style.opacity=.3+p*.7;if(p===1&&!d.full)buzz(8);d.full=p===1};
+function rebind(){if(!d||d.c.isConnected)return;const c=cardOf(d.n);if(!c){d=null;return}d.c=c;if(d.lock)slide()} // the cards were redrawn under the finger
+if(cards&&self.PointerEvent){
+  cards.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!e.isPrimary)return;ate=null;const c=e.target.closest('.card');
+    if(c&&!c.classList.contains('go')&&!queue.some(q=>q.n===c.dataset.n))d={id:e.pointerId,c,n:c.dataset.n,x:e.clientX,y:e.clientY,dx:0,lock:false,need:Math.max(56,c.offsetWidth*.38),log:[]}});
+  addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;const x=e.clientX-d.x,y=e.clientY-d.y;
+    if(!d.lock){if(Math.abs(y)>12&&Math.abs(y)>Math.abs(x)){d=null;return}if(Math.abs(x)<10||Math.abs(x)<Math.abs(y)*1.3)return;d.lock=true;d.slop=Math.sign(x)*10;clearTimeout(d.c.fxT);kids(d.c).forEach(k=>k.getAnimations&&k.getAnimations().forEach(a=>a.cancel()))}
+    d.dx=x-d.slop;d.log.push([e.timeStamp,x]);if(d.log.length>6)d.log.shift();slide()});
+  const up=(e,drop)=>{if(!d||e.pointerId!==d.id)return;const g=d;d=null;if(!g.lock)return;const c=g.c,x=g.dx,w=c.offsetWidth;ate={n:g.n,t:performance.now()};
+    const a=g.log[0],b=g.log[g.log.length-1],speed=(b[1]-a[1])/Math.max(1,b[0]-a[0]),flick=Math.abs(x)>28&&speed*x>0&&Math.abs(speed)>.45&&e.timeStamp-b[0]<80;
+    if(!drop&&(Math.abs(x)>=g.need||flick)){const t=c.querySelector('.take');t&&t.click();const to=`translateX(${Math.sign(x)*w}px)`;
+      if(!c.isConnected)return;kids(c).forEach(k=>{play(k,[{transform:`translateX(${x}px)`},{transform:to}],150,'ease-out');k.style.transform=to});return}
+    kids(c).forEach(k=>{play(k,[{transform:`translateX(${x}px)`},{transform:'none'}],200);k.style.transform='none'});
+    c.fxT=setTimeout(()=>undress(c),calm()?0:200)};
+  addEventListener('pointerup',e=>up(e,false));addEventListener('pointercancel',e=>up(e,true));
+  // the click some phones send after a short swipe must not open the picture
+  addEventListener('click',e=>{if(!ate||!e.isTrusted)return;const c=e.target.closest&&e.target.closest('.card');if(c&&c.dataset.n===ate.n&&performance.now()-ate.t<350){e.stopPropagation();e.preventDefault()}ate=null},true)}
+
+// ---- the end: paper confetti and the cart rolls in
+const ROLL=850;let rolled=-1e9;const end=$('end');
+const roll=t=>{const s=end&&end.querySelector('svg');if(!s)return;const w=Math.min(innerWidth,560)/2+160;
+  const a=play(s,[{transform:`translateX(${-w}px)`,easing:'cubic-bezier(.2,.7,.4,1)'},{transform:'translateX(10px) rotate(3deg)',offset:.72,easing:'ease-in-out'},{transform:'translateX(-3px) rotate(-1.5deg)',offset:.87,easing:'ease-in-out'},{transform:'none'}],ROLL,'linear');if(a)a.currentTime=t};
+if(end)new MutationObserver(()=>{const t=performance.now()-rolled;if(t<ROLL)roll(t)}).observe(end,{childList:true});
+const confetti=()=>{const old=$('fxconf');old&&old.remove();if(calm()||!end||!end.animate||!end.offsetHeight)return;const box=document.createElement('div');box.id='fxconf';box.setAttribute('aria-hidden','true');document.body.append(box);
+  const r=$('kid').getBoundingClientRect(),cx=r.left+r.width/2,cy=Math.min(innerHeight*.45,Math.max(140,end.getBoundingClientRect().top+150)),R=(a,b)=>a+Math.random()*(b-a),col=['#D8342B','#1F7A3A','#FFF','#22201C'];
+  for(let i=0;i<30;i++){const p=document.createElement('i'),w=R(8,13),x=R(-1,1)*Math.min(r.width*.5,300),y=-R(90,cy*.95),z=R(-1,1)*540;p.style.cssText=`left:${cx}px;top:${cy}px;width:${w}px;height:${w*R(1,1.7)}px;background:${col[i%4]}`;box.append(p);
+    p.animate([{transform:'translate(0,0) scale(.3)',opacity:1,easing:'cubic-bezier(.1,.7,.4,1)'},{transform:`translate(${x*.75}px,${y}px) rotate(${z*.5}deg)`,opacity:1,offset:.35,easing:'cubic-bezier(.5,0,.8,.7)'},{transform:`translate(${x}px,${y+innerHeight*.6}px) rotate(${z}deg) rotateX(${z}deg)`,opacity:1,offset:.85},{transform:`translate(${x*1.03}px,${y+innerHeight*.75}px) rotate(${z*1.15}deg) rotateX(${z*1.2}deg)`,opacity:0}],{duration:R(1500,2000),delay:250+R(0,90),fill:'both'})}
+  setTimeout(()=>box.remove(),2400)};
+on('finished',()=>{rolled=performance.now();if(peek){clearTimeout(peekEnd);peek.remove();peek=null}if(calm()){const s=end&&end.firstElementChild;s&&s.animate&&s.animate([{opacity:0},{opacity:1}],200)}else{roll(0);confetti()}sound('finished');buzz([20,60,20,60,40])});
+
+// ---- parent
+const shelf=(name,el,s)=>{const g=$('g');if(el&&el.isConnected)pop(el.querySelector('.pic')||el,s);if(g&&g.open)pop($('gc'),1.08);
+  else setTimeout(()=>{const t=[...document.querySelectorAll('#prev [data-n]')].find(x=>x.dataset.n===name);pop(t,1.06)})};
+on('added',({name,el})=>{shelf(name,el,1.08);buzz(10)});on('removed',({name,el})=>shelf(name,el,.92));
+on('ready',()=>{buzz(20);pop($('ph'),1.06);for(const[id,wait]of[['track',0],['share',90]])play($(id),[{transform:'translateY(18px)',opacity:0},{transform:'none',opacity:1}],280,undefined,{delay:wait,fill:'backwards'})});
 }
 </script>
 </body>
